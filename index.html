@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#111812">
+<meta name="description" content="Kristian Kogotkov, Cloud Operations Engineer. Production cloud operations and hands-on reliability projects.">
+<title>KIZU — Cloud Operations &amp; SRE Portfolio</title>
+<link rel="stylesheet" href="style.css">
+<script defer src="app.js"></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="top"><div class="wrap top-inner">
+  <a class="brand" href="#main"><span class="brand-mark" aria-hidden="true">K_</span><span>KIZU <small>Engineering portfolio</small></span></a>
+  <nav aria-label="Main navigation"><a href="#work">Experience</a><a href="#lab">Lab projects</a><a href="#stack">Stack</a></nav>
+</div></header>
+<main id="main" class="wrap">
+  <section class="hero" aria-labelledby="name">
+    <div>
+      <p class="mono eyebrow">Cloud Operations Engineer</p>
+      <h1 id="name">Kristian<br><span>Kogotkov</span></h1>
+      <p class="intro">I investigate compute, storage and network incidents in production clouds, automate routine operations, and build labs to study how infrastructure behaves under failure.</p>
+      <div class="actions"><a class="button primary" href="#work">Explore experience</a><a class="button" href="#lab">View lab projects</a></div>
+    </div>
+    <aside class="environment" aria-labelledby="environment-title">
+      <p class="mono eyebrow" id="environment-title">Production environment</p>
+      <h2>T1 Cloud</h2>
+      <dl>
+        <div><dt>Compute</dt><dd>OpenStack · VMware</dd></div>
+        <div><dt>Storage</dt><dd>Ceph</dd></div>
+        <div><dt>Systems</dt><dd>Linux</dd></div>
+        <div><dt>Automation</dt><dd>Bash · Python</dd></div>
+      </dl>
+    </aside>
+  </section>
+  <section id="work" aria-labelledby="work-title" class="section">
+    <div class="section-head"><h2 id="work-title">Production experience</h2><p>Cloud operations at T1 Cloud</p></div>
+    <div class="workbench">
+      <div class="choices" role="group" aria-label="Areas of production experience">
+        <a class="choice selected" href="#incident" aria-current="true"><span class="mono">Infrastructure</span><strong>Incident response</strong></a>
+        <a class="choice" href="#automation"><span class="mono">Tooling</span><strong>Operations automation</strong></a>
+        <a class="choice" href="#support"><span class="mono">Team</span><strong>First-line support</strong></a>
+      </div>
+      <div class="work-details">
+        <article id="incident" class="work-card">
+          <h3>Incident response</h3>
+          <dl><div><dt>Scope</dt><dd>Compute, storage and network incidents across OpenStack, Ceph, VMware and Linux.</dd></div><div><dt>My role</dt><dd>Investigated failures, narrowed down the affected layer and worked with engineering teams to restore service.</dd></div><div><dt>Tools</dt><dd>OpenStack CLI · Linux tooling · Grafana</dd></div></dl>
+        </article>
+        <article id="automation" class="work-card">
+          <h3>Operations automation</h3>
+          <dl><div><dt>Scope</dt><dd>Repeated resource lookups and maintenance workflows for the shift team.</dd></div><div><dt>My role</dt><dd>Built scripts for common tasks, including VM lookup and artifact checks with the OpenStack CLI.</dd></div><div><dt>Tools</dt><dd>Bash · Python · OpenStack CLI</dd></div></dl>
+        </article>
+        <article id="support" class="work-card">
+          <h3>First-line support</h3>
+          <dl><div><dt>Scope</dt><dd>Complex incidents escalated from first-line operations.</dd></div><div><dt>My role</dt><dd>Helped engineers interpret symptoms, choose diagnostic checks and share troubleshooting knowledge across shifts.</dd></div><div><dt>Focus</dt><dd>Incident triage · Escalation · Mentoring</dd></div></dl>
+        </article>
+      </div>
+    </div>
+  </section>
+  <section id="lab" aria-labelledby="lab-title" class="section">
+    <div class="section-head"><h2 id="lab-title">Lab projects</h2><p>Experiments in Linux, networking and high availability</p></div>
+    <div class="lab-grid">
+      <article class="project featured">
+        <div class="project-copy"><p class="mono status">Tested locally</p><h3>Custom WSL2 kernel &amp; tracing</h3><p>Built and booted a custom Linux 6.18 kernel for WSL2 with BPF, BTF and tracing support. Verified CPU profiling with perf and traced <code>openat</code> calls with bpftrace.</p><p class="mono tags">WSL2 / Linux / perf / bpftrace</p></div>
+        <div class="terminal"><div class="terminal-head">WSL2 · Profiling and tracing</div><pre><code><span class="prompt">$</span> uname -r
+<span class="result">6.18.58.1-microsoft-standard-WSL2-kizu</span>
+<span class="prompt">$</span> perf stat -- cat /etc/hostname
+<span class="prompt">$</span> bpftrace -e '
+tracepoint:syscalls:sys_enter_openat
+{ @[comm] = count(); }'</code></pre></div>
+      </article>
+      <article class="project"><p class="mono status">In progress</p><h3>PostgreSQL high availability</h3><p>Designing a three-node Patroni cluster with etcd, PgBouncer and a single HAProxy entry point. Provisioning the lab with Vagrant and Ansible.</p><p class="mono tags">PostgreSQL / Patroni / etcd / Ansible</p></article>
+      <article class="project"><p class="mono status">Tested locally</p><h3>Ceph distributed storage</h3><p>Built a three-node home cluster to test quorum, node failures, S3 and block storage with separate client and cluster networks.</p><p class="mono tags">Ceph / RBD / S3 / Quorum</p></article>
+      <article class="project"><p class="mono status">Tested locally</p><h3>Kubernetes service networking</h3><p>Ran three Nginx replicas on K3s behind a ClusterIP service and verified service discovery from a BusyBox pod.</p><p class="mono tags">K3s / ClusterIP / CoreDNS</p></article>
+      <article class="project"><p class="mono status">Academic project</p><h3>Backend &amp; deployment</h3><p>Built a FastAPI project with SQLite and PostgreSQL. Explored container deployment with Docker Compose and Linux service management with systemd.</p><p class="mono tags">FastAPI / SQL / Docker Compose / systemd</p></article>
+    </div>
+  </section>
+  <section id="stack" aria-labelledby="stack-title" class="section">
+    <div class="section-head"><h2 id="stack-title">Engineering stack</h2></div>
+    <dl class="stack">
+      <div><dt>Cloud &amp; storage</dt><dd>OpenStack, Ceph, VMware</dd></div>
+      <div><dt>Linux &amp; observability</dt><dd>Linux, systemd, Grafana, Prometheus, perf, bpftrace</dd></div>
+      <div><dt>Automation &amp; provisioning</dt><dd>Bash, Python, Ansible, OpenTofu, Vagrant</dd></div>
+      <div><dt>Containers &amp; data</dt><dd>Docker, Kubernetes, PostgreSQL, Patroni, etcd, HAProxy</dd></div>
+    </dl>
+  </section>
+</main>
+<footer class="wrap footer"><span>KIZU · Kristian Kogotkov</span><a href="#main">Back to top</a></footer>
+</body>
+</html>
