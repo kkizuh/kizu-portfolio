@@ -3,40 +3,115 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="theme-color" content="#111812">
+<meta name="theme-color" content="#080f1d">
 <meta name="description" content="Kristian Kogotkov, Cloud Operations Engineer. T1 Cloud experience with OpenStack, Ceph and VMware. Infrastructure automation and reliability labs.">
-<title>KIZU — Cloud Operations &amp; SRE Portfolio</title>
+<title>KIZU / Midnight — Kristian Kogotkov</title>
 <link rel="stylesheet" href="style.css">
 <script defer src="app.js"></script>
+<style>
+
+:root {
+  --bg: #080f1d;
+  --panel: #101c30;
+  --line: #293e58;
+  --ink: #f1f6fd;
+  --muted: #b4c6dd;
+  --accent: #72e4db;
+  --amber: #f6c87e;
+  font-family: "Segoe UI", system-ui, sans-serif;
+}
+body {
+  background: radial-gradient(ellipse 60rem 42rem at 84% 10rem, #152b4a 0%, transparent 75%), var(--bg);
+}
+.top { background: #080f1dec; position: sticky; top: 0; z-index: 3; backdrop-filter: blur(14px); }
+.top-inner { min-height: 4.25rem; }
+.brand-mark { background: transparent; border: 1px solid var(--accent); color: var(--accent); border-radius: .55rem; }
+nav a { font-family: var(--mono); font-size: .875rem; }
+section, article { scroll-margin-top: 5.8rem; }
+.hero { position: relative; gap: clamp(1.5rem, 5vw, 5rem); padding-block: clamp(3.75rem, 9vw, 8rem); }
+.hero::before {
+  content: ""; position: absolute; z-index: -1; inset: 0;
+  background-image: radial-gradient(circle, #5e86b85c 1px, transparent 1.5px);
+  background-size: 24px 24px; mask-image: linear-gradient(90deg, transparent, black);
+}
+h1 { font-size: clamp(3.3rem, 8vw, 7rem); letter-spacing: -.08em; line-height: .95; }
+h1 span { display: block; color: var(--accent); }
+.amber, .demo-panel strong { color: var(--amber); }
+.environment, .project, .work-card, .terminal, .demo-panel { border-radius: .85rem; }
+.environment { border: 1px solid var(--line); box-shadow: 0 1.4rem 4rem #0005; }
+.console-note { border-top: 1px solid var(--line); padding-top: .78rem; margin-top: .25rem; color: var(--muted); }
+.button, button, kbd { border-radius: .45rem; }
+.primary:hover { background: #a4f7ee; }
+.timeline { padding-left: 1.3rem; border-left: 1px solid var(--line); }
+.timeline div { position: relative; }
+.timeline div::before {
+  content: ""; position: absolute; width: .55rem; height: .55rem; border-radius: 50%; background: var(--accent); top: 1.17rem; left: -1.6rem;
+}
+.timeline small { display: block; font-weight: 400; color: var(--amber); margin-top: .2rem; }
+.choice { border-radius: .45rem; }
+button { color: var(--ink); background: var(--panel); border: 1px solid var(--line); padding: .6rem .85rem; font: inherit; cursor: pointer; }
+button:hover { border-color: var(--accent); }
+.command-key { font: .875rem var(--mono); white-space: nowrap; }
+kbd { font: inherit; color: var(--accent); background: var(--bg); padding: .12rem .25rem; }
+.terminal { background: #070d17; }
+.terminal-body { padding: 1rem; }
+.terminal-body pre { padding: 0 0 1rem; min-height: 4rem; }
+#terminal-form { display: flex; gap: .7rem; flex-wrap: wrap; align-items: center; }
+#terminal-form label { color: var(--accent); }
+#terminal-input { flex: 1 1 10rem; min-width: 0; color: var(--ink); background: var(--bg); border: 1px solid var(--line); padding: .55rem .65rem; border-radius: .4rem; font: 1rem var(--mono); }
+.terminal-shortcuts { display: flex; flex-wrap: wrap; gap: .5rem; margin-top: .85rem; }
+.terminal-shortcuts button { font: .875rem var(--mono); }
+.demo-panel { border: 1px solid var(--line); background: var(--panel); padding: clamp(1.1rem, 3vw, 2rem); }
+.demo-top { display: flex; flex-wrap: wrap; justify-content: space-between; gap: .65rem; color: var(--muted); }
+.replicas { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: .5rem; margin-block: 1rem; }
+.replicas button { padding-inline: .35rem; font: .875rem/1.5 var(--mono); background: var(--bg); }
+.replicas span { display: block; color: var(--accent); }
+.replicas button[aria-disabled="true"] span { color: var(--amber); }
+#demo-note, #demo-event { color: var(--muted); }
+#demo-event:not(:empty) { margin-top: .65rem; }
+dialog { width: min(27rem, calc(100% - 2rem)); border: 1px solid var(--line); border-radius: .85rem; background: var(--panel); color: var(--ink); padding: 1.5rem; }
+dialog::backdrop { background: #03060cc9; }
+dialog nav { align-items: stretch; display: grid; gap: .55rem; margin-block: 1rem; }
+dialog nav a { padding: .35rem 0; }
+#contact dd { overflow-wrap: anywhere; }
+@media (max-width: 760px) {
+  .top-inner { display: grid; grid-template-columns: 1fr auto; gap: .7rem; }
+  .top-inner nav { grid-column: 1 / -1; grid-row: 2; }
+  .command-key { grid-column: 2; grid-row: 1; }
+  section, article { scroll-margin-top: 8.5rem; }
+}
+</style>
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
 <header class="top"><div class="wrap top-inner">
   <a class="brand" href="#main"><span class="brand-mark" aria-hidden="true">K_</span><span>KIZU <small>Engineering portfolio</small></span></a>
-  <nav aria-label="Main navigation"><a href="#work">Experience</a><a href="#lab">Lab projects</a><a href="#stack">Stack</a><a href="#contact">Contact</a></nav>
+  <nav aria-label="Main navigation"><a href="#work">Experience</a><a href="#lab">Lab projects</a><a href="#stack">Stack</a><a href="#demo">Demo</a><a href="#contact">Contact</a></nav>
+  <button type="button" class="command-key" id="open-command" hidden>Commands <kbd>Ctrl K</kbd></button>
 </div></header>
 <main id="main" class="wrap">
   <section class="hero" aria-labelledby="name">
     <div>
-      <p class="mono eyebrow">Cloud Operations Engineer</p>
-      <h1 id="name">Kristian<br><span>Kogotkov</span></h1>
+      <p class="mono eyebrow">Cloud Operations Engineer <span class="amber">/</span> SRE portfolio</p>
+      <h1 id="name">Kristian <span>Kogotkov</span></h1>
       <p class="intro">I supported OpenStack, Ceph and VMware in a 24/7 operations rotation at T1 Cloud. I progressed from junior support to senior shift engineer, investigated infrastructure incidents and built tools the shift team used daily.</p>
-      <div class="actions"><a class="button primary" href="#work">Explore experience</a><a class="button" href="#contact">Get in touch</a></div>
+      <div class="actions"><a class="button primary" href="#work">Explore experience</a><a class="button" href="https://t.me/rootkiz">Telegram</a><a class="button" href="mailto:kizuhara.dev@gmail.com">Email</a></div>
     </div>
     <aside class="environment" aria-labelledby="environment-title">
-      <p class="mono eyebrow" id="environment-title">Production environment</p>
-      <h2>T1 Cloud</h2>
+      <p class="mono eyebrow" id="environment-title">T1 Cloud / Production experience</p>
+      <h2>Inside the shift</h2>
       <dl>
         <div><dt>Compute</dt><dd>OpenStack · VMware</dd></div>
-        <div><dt>Storage</dt><dd>Ceph</dd></div>
-        <div><dt>Systems</dt><dd>Linux</dd></div>
+        <div><dt>Storage</dt><dd>Ceph · S3</dd></div>
+        <div><dt>Monitoring</dt><dd>Grafana · Zabbix</dd></div>
         <div><dt>Automation</dt><dd>Bash · Python</dd></div>
       </dl>
+      <p class="console-note mono"><span class="amber">Period</span> Mar 2024 – Oct 2025</p>
     </aside>
   </section>
   <section id="work" aria-labelledby="work-title" class="section">
     <div class="section-head"><h2 id="work-title">Production experience</h2><p>T1 Cloud · Mar 2024 – Oct 2025</p></div>
-    <dl class="stack">
+    <dl class="stack timeline">
       <div><dt>Senior Shift Engineer<small class="mono"> · Apr–Oct 2025</small></dt><dd>Investigated compute, storage and network incidents. Built Bash and Python tooling, configured VPNs and NAT, and mentored L1 engineers.</dd></div>
       <div><dt>Technical Support Engineer<small class="mono"> · Sep 2024 – Apr 2025</small></dt><dd>Monitored OpenStack, Ceph, VMware and cloud portal services with Zabbix and Grafana. Triaged customer reports and alerts, reviewed logs and escalated incidents.</dd></div>
       <div><dt>Junior Technical Support Engineer<small class="mono"> · Mar–Aug 2024</small></dt><dd>Checked VM, volume and network health, handled routine OpenStack and Ceph operations, and automated standard checks with Bash.</dd></div>
@@ -95,6 +170,19 @@ tracepoint:syscalls:sys_enter_openat
       <div><dt>Lab tools</dt><dd>perf, bpftrace, K3s, Docker Compose, Ansible, OpenTofu, Vagrant, Patroni</dd></div>
     </dl>
   </section>
+  <section id="demo" aria-labelledby="demo-title" class="section" hidden>
+    <div class="section-head"><h2 id="demo-title">Replica recovery</h2><p>Browser simulation based on my three-replica Nginx lab</p></div>
+    <div class="demo-panel">
+      <div class="demo-top"><span class="mono">K3s / Nginx Deployment</span><strong id="replica-count" role="status">3 / 3 ready</strong></div>
+      <div class="replicas" aria-label="Simulated Nginx replicas">
+        <button type="button" data-pod="1">nginx-1 <span>Ready</span></button>
+        <button type="button" data-pod="2">nginx-2 <span>Ready</span></button>
+        <button type="button" data-pod="3">nginx-3 <span>Ready</span></button>
+      </div>
+      <p id="demo-note">Select a replica to simulate its deletion. The Deployment controller creates a replacement to restore the desired count.</p>
+      <p id="demo-event" class="mono" role="status"></p>
+    </div>
+  </section>
   <section id="education" aria-labelledby="education-title" class="section">
     <div class="section-head"><h2 id="education-title">Education</h2></div>
     <dl class="stack">
@@ -109,7 +197,97 @@ tracepoint:syscalls:sys_enter_openat
       <div><dt>Telegram</dt><dd><a href="https://t.me/rootkiz">@rootkiz</a></dd></div>
     </dl>
   </section>
+  <section id="terminal" aria-labelledby="terminal-title" class="section" hidden>
+    <div class="section-head"><h2 id="terminal-title">Portfolio terminal</h2></div>
+    <div class="terminal">
+      <div class="terminal-head">kizu@portfolio</div>
+      <div class="terminal-body">
+        <pre id="terminal-output" aria-live="polite">Type help to list supported commands.</pre>
+        <form id="terminal-form"><label for="terminal-input" class="mono">kizu:~$</label><input id="terminal-input" autocomplete="off" spellcheck="false" aria-label="Portfolio command" placeholder="help"><button type="submit">Run</button></form>
+        <div class="terminal-shortcuts" aria-label="Suggested commands">
+          <button type="button" data-command="experience">experience</button><button type="button" data-command="projects">projects</button><button type="button" data-command="contact">contact</button>
+        </div>
+      </div>
+    </div>
+  </section>
 </main>
+<dialog id="command-menu" aria-labelledby="command-title">
+  <h2 id="command-title">Jump to</h2>
+  <nav aria-label="Command menu"><a href="#work">Experience</a><a href="#lab">Projects</a><a href="#stack">Stack</a><a href="#demo">Replica demo</a><a href="#terminal">Terminal</a><a href="#contact">Contact</a></nav>
+  <form method="dialog"><button type="submit">Close</button></form>
+</dialog>
 <footer class="wrap footer"><span>KIZU · Kristian Kogotkov</span><a href="#main">Back to top</a></footer>
+<script>
+
+const demo = document.getElementById('demo');
+const replicaCount = document.getElementById('replica-count');
+const demoEvent = document.getElementById('demo-event');
+const pending = new Set();
+demo.hidden = false;
+
+demo.querySelectorAll('[data-pod]').forEach(button => {
+  button.addEventListener('click', () => {
+    if (pending.has(button)) return;
+    const name = 'nginx-' + button.dataset.pod;
+    pending.add(button);
+    button.setAttribute('aria-disabled', 'true');
+    button.querySelector('span').textContent = 'Replacing';
+    replicaCount.textContent = (3 - pending.size) + ' / 3 ready';
+    demoEvent.textContent = name + ' deleted. Scheduling a replacement…';
+    window.setTimeout(() => {
+      pending.delete(button);
+      button.removeAttribute('aria-disabled');
+      button.querySelector('span').textContent = 'Ready';
+      replicaCount.textContent = (3 - pending.size) + ' / 3 ready';
+      demoEvent.textContent = name + ' replacement is ready.';
+    }, 1400);
+  });
+});
+
+const terminal = document.getElementById('terminal');
+const terminalInput = document.getElementById('terminal-input');
+const terminalOutput = document.getElementById('terminal-output');
+const commands = new Map([
+  ['help', 'Commands: whoami, experience, projects, stack, contact, clear'],
+  ['whoami', 'Kristian Kogotkov · Cloud Operations Engineer'],
+  ['experience', 'T1 Cloud · Mar 2024 to Oct 2025\nJunior Support → Technical Support → Senior Shift Engineer'],
+  ['projects', 'WSL2 kernel tracing, Ceph storage, K3s networking, Patroni HA (in progress), FastAPI deployment'],
+  ['stack', 'Production: OpenStack, Ceph, VMware, Linux, Grafana, Zabbix, Bash and Python'],
+  ['contact', 'Email: kizuhara.dev@gmail.com\nTelegram: @rootkiz'],
+  ['clear', '']
+]);
+terminal.hidden = false;
+
+function runPortfolioCommand(input) {
+  const key = input.trim().toLowerCase();
+  if (!key) return;
+  const output = commands.get(key) ?? 'Unknown command. Type help for available commands.';
+  terminalOutput.textContent = key === 'clear' ? '' : '$ ' + key + '\n' + output;
+  terminalInput.value = '';
+}
+
+document.getElementById('terminal-form').addEventListener('submit', event => {
+  event.preventDefault();
+  runPortfolioCommand(terminalInput.value);
+});
+terminal.querySelectorAll('[data-command]').forEach(button => {
+  button.addEventListener('click', () => runPortfolioCommand(button.dataset.command));
+});
+
+const commandMenu = document.getElementById('command-menu');
+const openCommand = document.getElementById('open-command');
+openCommand.hidden = false;
+openCommand.addEventListener('click', () => commandMenu.showModal());
+document.addEventListener('keydown', event => {
+  if ((event.ctrlKey || event.metaKey) && event.key.toLowerCase() === 'k') {
+    event.preventDefault();
+    if (commandMenu.open) commandMenu.close();
+    else commandMenu.showModal();
+  }
+});
+commandMenu.querySelectorAll('a').forEach(link => {
+  link.addEventListener('click', () => commandMenu.close());
+});
+</script>
 </body>
 </html>
