@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#111812">
-<meta name="description" content="Kristian Kogotkov, Cloud Operations Engineer. Production cloud operations and hands-on reliability projects.">
+<meta name="description" content="Kristian Kogotkov, Cloud Operations Engineer. T1 Cloud experience with OpenStack, Ceph and VMware. Infrastructure automation and reliability labs.">
 <title>KIZU — Cloud Operations &amp; SRE Portfolio</title>
 <link rel="stylesheet" href="style.css">
 <script defer src="app.js"></script>
@@ -13,15 +13,15 @@
 <a class="skip" href="#main">Skip to content</a>
 <header class="top"><div class="wrap top-inner">
   <a class="brand" href="#main"><span class="brand-mark" aria-hidden="true">K_</span><span>KIZU <small>Engineering portfolio</small></span></a>
-  <nav aria-label="Main navigation"><a href="#work">Experience</a><a href="#lab">Lab projects</a><a href="#stack">Stack</a></nav>
+  <nav aria-label="Main navigation"><a href="#work">Experience</a><a href="#lab">Lab projects</a><a href="#stack">Stack</a><a href="#contact">Contact</a></nav>
 </div></header>
 <main id="main" class="wrap">
   <section class="hero" aria-labelledby="name">
     <div>
       <p class="mono eyebrow">Cloud Operations Engineer</p>
       <h1 id="name">Kristian<br><span>Kogotkov</span></h1>
-      <p class="intro">I investigate compute, storage and network incidents in production clouds, automate routine operations, and build labs to study how infrastructure behaves under failure.</p>
-      <div class="actions"><a class="button primary" href="#work">Explore experience</a><a class="button" href="#lab">View lab projects</a></div>
+      <p class="intro">I supported OpenStack, Ceph and VMware in a 24/7 operations rotation at T1 Cloud. I progressed from junior support to senior shift engineer, investigated infrastructure incidents and built tools the shift team used daily.</p>
+      <div class="actions"><a class="button primary" href="#work">Explore experience</a><a class="button" href="#contact">Get in touch</a></div>
     </div>
     <aside class="environment" aria-labelledby="environment-title">
       <p class="mono eyebrow" id="environment-title">Production environment</p>
@@ -35,25 +35,36 @@
     </aside>
   </section>
   <section id="work" aria-labelledby="work-title" class="section">
-    <div class="section-head"><h2 id="work-title">Production experience</h2><p>Cloud operations at T1 Cloud</p></div>
+    <div class="section-head"><h2 id="work-title">Production experience</h2><p>T1 Cloud · Mar 2024 – Oct 2025</p></div>
+    <dl class="stack">
+      <div><dt>Senior Shift Engineer<small class="mono"> · Apr–Oct 2025</small></dt><dd>Investigated compute, storage and network incidents. Built Bash and Python tooling, configured VPNs and NAT, and mentored L1 engineers.</dd></div>
+      <div><dt>Technical Support Engineer<small class="mono"> · Sep 2024 – Apr 2025</small></dt><dd>Monitored OpenStack, Ceph, VMware and cloud portal services with Zabbix and Grafana. Triaged customer reports and alerts, reviewed logs and escalated incidents.</dd></div>
+      <div><dt>Junior Technical Support Engineer<small class="mono"> · Mar–Aug 2024</small></dt><dd>Checked VM, volume and network health, handled routine OpenStack and Ceph operations, and automated standard checks with Bash.</dd></div>
+    </dl>
+    <div class="section-head" style="margin-top:1.75rem"><h3>Selected operational work</h3></div>
     <div class="workbench">
       <div class="choices" role="group" aria-label="Areas of production experience">
         <a class="choice selected" href="#incident" aria-current="true"><span class="mono">Infrastructure</span><strong>Incident response</strong></a>
         <a class="choice" href="#automation"><span class="mono">Tooling</span><strong>Operations automation</strong></a>
+        <a class="choice" href="#network"><span class="mono">Cloud services</span><strong>Networking &amp; storage</strong></a>
         <a class="choice" href="#support"><span class="mono">Team</span><strong>First-line support</strong></a>
       </div>
       <div class="work-details">
         <article id="incident" class="work-card">
           <h3>Incident response</h3>
-          <dl><div><dt>Scope</dt><dd>Compute, storage and network incidents across OpenStack, Ceph, VMware and Linux.</dd></div><div><dt>My role</dt><dd>Investigated failures, narrowed down the affected layer and worked with engineering teams to restore service.</dd></div><div><dt>Tools</dt><dd>OpenStack CLI · Linux tooling · Grafana</dd></div></dl>
+          <dl><div><dt>Scope</dt><dd>Compute, storage and network incidents across OpenStack, Ceph, VMware and Linux.</dd></div><div><dt>My role</dt><dd>Checked VM and volume state, reviewed Linux logs and investigated network reachability. Worked with the responsible teams to isolate failures and restore service.</dd></div><div><dt>Tools</dt><dd>OpenStack CLI · Linux · Zabbix · Grafana</dd></div></dl>
         </article>
         <article id="automation" class="work-card">
           <h3>Operations automation</h3>
-          <dl><div><dt>Scope</dt><dd>Repeated resource lookups and maintenance workflows for the shift team.</dd></div><div><dt>My role</dt><dd>Built scripts for common tasks, including VM lookup and artifact checks with the OpenStack CLI.</dd></div><div><dt>Tools</dt><dd>Bash · Python · OpenStack CLI</dd></div></dl>
+          <dl><div><dt>Scope</dt><dd>Repeated resource lookups and maintenance workflows for the shift team.</dd></div><div><dt>My role</dt><dd>Built a VM lookup utility and scripts for routine artifact checks. The shift team used the tools daily for operational tasks.</dd></div><div><dt>Tools</dt><dd>Bash · Python · OpenStack CLI and API</dd></div></dl>
+        </article>
+        <article id="network" class="work-card">
+          <h3>Networking &amp; storage</h3>
+          <dl><div><dt>Network</dt><dd>Configured VPN tunnels, DNAT and SNAT, access rules and routing for cloud resources.</dd></div><div><dt>Storage</dt><dd>Managed Ceph S3 buckets and users and performed object storage operations.</dd></div><div><dt>Tools</dt><dd>OpenStack · awscli · s3cmd · rclone</dd></div></dl>
         </article>
         <article id="support" class="work-card">
           <h3>First-line support</h3>
-          <dl><div><dt>Scope</dt><dd>Complex incidents escalated from first-line operations.</dd></div><div><dt>My role</dt><dd>Helped engineers interpret symptoms, choose diagnostic checks and share troubleshooting knowledge across shifts.</dd></div><div><dt>Focus</dt><dd>Incident triage · Escalation · Mentoring</dd></div></dl>
+          <dl><div><dt>Scope</dt><dd>Complex incidents escalated from first-line operations.</dd></div><div><dt>My role</dt><dd>Helped L1 engineers interpret alerts and logs, choose the next diagnostic checks and handle routine cloud operations. Completed T1’s mentor training in 2025.</dd></div><div><dt>Focus</dt><dd>Incident triage · Escalation · Mentoring</dd></div></dl>
         </article>
       </div>
     </div>
@@ -70,7 +81,7 @@
 tracepoint:syscalls:sys_enter_openat
 { @[comm] = count(); }'</code></pre></div>
       </article>
-      <article class="project"><p class="mono status">In progress</p><h3>PostgreSQL high availability</h3><p>Designing a three-node Patroni cluster with etcd, PgBouncer and a single HAProxy entry point. Provisioning the lab with Vagrant and Ansible.</p><p class="mono tags">PostgreSQL / Patroni / etcd / Ansible</p></article>
+      <article class="project"><p class="mono status">In progress</p><h3>PostgreSQL high availability</h3><p>Designing a three-node Patroni cluster with etcd, PgBouncer and a single HAProxy entry point. Using Vagrant and Ansible to provision the lab. Failover testing is planned.</p><p class="mono tags">PostgreSQL / Patroni / etcd / Ansible</p></article>
       <article class="project"><p class="mono status">Tested locally</p><h3>Ceph distributed storage</h3><p>Built a three-node home cluster to test quorum, node failures, S3 and block storage with separate client and cluster networks.</p><p class="mono tags">Ceph / RBD / S3 / Quorum</p></article>
       <article class="project"><p class="mono status">Tested locally</p><h3>Kubernetes service networking</h3><p>Ran three Nginx replicas on K3s behind a ClusterIP service and verified service discovery from a BusyBox pod.</p><p class="mono tags">K3s / ClusterIP / CoreDNS</p></article>
       <article class="project"><p class="mono status">Academic project</p><h3>Backend &amp; deployment</h3><p>Built a FastAPI project with SQLite and PostgreSQL. Explored container deployment with Docker Compose and Linux service management with systemd.</p><p class="mono tags">FastAPI / SQL / Docker Compose / systemd</p></article>
@@ -79,10 +90,23 @@ tracepoint:syscalls:sys_enter_openat
   <section id="stack" aria-labelledby="stack-title" class="section">
     <div class="section-head"><h2 id="stack-title">Engineering stack</h2></div>
     <dl class="stack">
-      <div><dt>Cloud &amp; storage</dt><dd>OpenStack, Ceph, VMware</dd></div>
-      <div><dt>Linux &amp; observability</dt><dd>Linux, systemd, Grafana, Prometheus, perf, bpftrace</dd></div>
-      <div><dt>Automation &amp; provisioning</dt><dd>Bash, Python, Ansible, OpenTofu, Vagrant</dd></div>
-      <div><dt>Containers &amp; data</dt><dd>Docker, Kubernetes, PostgreSQL, Patroni, etcd, HAProxy</dd></div>
+      <div><dt>Cloud operations</dt><dd>OpenStack, Ceph, VMware, Linux, Grafana, Zabbix</dd></div>
+      <div><dt>Automation at work</dt><dd>Bash, Python, OpenStack CLI and API, GitLab CI/CD</dd></div>
+      <div><dt>Lab tools</dt><dd>perf, bpftrace, K3s, Docker Compose, Ansible, OpenTofu, Vagrant, Patroni</dd></div>
+    </dl>
+  </section>
+  <section id="education" aria-labelledby="education-title" class="section">
+    <div class="section-head"><h2 id="education-title">Education</h2></div>
+    <dl class="stack">
+      <div><dt>MTUCI</dt><dd>Bachelor’s program in Information Systems and Technologies, DevSecOps Engineering track · Expected 2030</dd></div>
+      <div><dt>College of Communications No. 54</dt><dd>Vocational diploma in Information Systems and Programming · 2025</dd></div>
+    </dl>
+  </section>
+  <section id="contact" aria-labelledby="contact-title" class="section">
+    <div class="section-head"><h2 id="contact-title">Contact</h2><p>Cloud Operations · SRE · DevOps</p></div>
+    <dl class="stack">
+      <div><dt>Email</dt><dd><a href="mailto:kizuhara.dev@gmail.com">kizuhara.dev@gmail.com</a></dd></div>
+      <div><dt>Telegram</dt><dd><a href="https://t.me/rootkiz">@rootkiz</a></dd></div>
     </dl>
   </section>
 </main>
