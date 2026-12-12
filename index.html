@@ -1,178 +1,468 @@
 <!doctype html>
 <html lang="en">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="theme-color" content="#0e1014">
-<meta name="description" content="Kristian Kogotkov, Cloud Operations Engineer. T1 Cloud experience with OpenStack, Ceph and VMware. Infrastructure automation and reliability labs.">
-<title>KIZU / Cloud Operations & SRE — Kristian Kogotkov</title>
-<link rel="stylesheet" href="style.css?v=2">
-<link rel="icon" type="image/png" href="/icon.png">
-<script defer src="app.js?v=2"></script>
-</head>
-<body>
-<a class="skip" href="#main">Skip to content</a>
-<header class="top"><div class="wrap top-inner">
-  <a class="brand" href="#main"><svg width="35" height="32" viewBox="0 0 35 32" aria-hidden="true"><path fill="#fa5519" d="M1 1h8v30H1zM10 16 22 1h11L20 16l13 15H22z"/></svg>KIZU</a>
-  <nav aria-label="Main navigation"><a href="#work">Experience</a><a href="#lab">Projects</a><a href="#stack">Stack</a><a href="#terminal">Terminal</a></nav>
-  <div class="tools"><button id="open-command" hidden aria-label="Jump to section" aria-haspopup="dialog"><kbd>Ctrl K</kbd><span>Menu</span></button><a class="button" href="#contact">Get in touch <svg width="14" height="14" viewBox="0 0 16 16" aria-hidden="true"><path d="M2 14 14 2M3 2h11v11" fill="none" stroke="currentColor" stroke-width="1.8"/></svg></a></div>
-</div></header>
-<main id="main" class="wrap">
-  <section class="hero" aria-labelledby="name">
-    <div>
-      <p class="mono eyebrow">Cloud Operations / SRE</p>
-      <h1 id="name">Kristian<br>Kogotkov<span>.</span></h1>
-      <p class="intro">I troubleshoot cloud infrastructure and automate routine checks. At T1 Cloud, I worked on OpenStack, Ceph and VMware in a 24/7 operations team.</p>
-      <div class="actions"><a class="button primary" href="#lab">View projects <b>↓</b></a><a class="button" href="#terminal"><code>&gt;_</code> Open terminal</a></div>
-    </div>
-    <aside id="demo" aria-label="K3s replica recovery simulation" hidden>
-      <div class="readout"><span>K3s / Simulation</span><strong id="replica-count" role="status">3 / 3 ready</strong></div>
-      <svg viewBox="0 0 540 360" aria-hidden="true" class="cluster">
-        <defs>
-          <pattern id="vents" width="4" height="4" patternUnits="userSpaceOnUse"><path stroke="#737478" d="M1 0v4"/></pattern>
-          <linearGradient id="metal" x2="1" y2="1"><stop stop-color="#919aab"/><stop offset="1" stop-color="#343b49"/></linearGradient>
-          <g id="unit" stroke="#111113" stroke-linejoin="round" stroke-width="1.5">
-            <path fill="#222631" d="M-68 0 0 34 68 0v24L0 58l-68-34Z"/>
-            <path fill="#424956" d="M-68 0 0 34v24l-68-34Z"/>
-            <path fill="url(#metal)" d="M-68 0 0-34 68 0 0 34Z"/>
-            <path stroke="#bac2d0" stroke-width="1" fill="none" d="M-67 0 0 33 67 0"/>
-            <path transform="skewY(-26.565)" fill="url(#vents)" d="M6 39h56v14H6z"/>
-            <g transform="skewY(26.565)">
-              <rect x="-62" y="40" width="33" height="12" rx="2"/>
-              <path stroke="#777" d="M-59 46h24"/>
-              <circle cx="-19" cy="46" r="2" fill="#aaa" stroke="none"/>
-              <circle cx="-10" cy="46" r="2.6" fill="currentColor" stroke="none"/>
-            </g>
-          </g>
-          <g id="rack">
-            <path d="M-78 93 0 54 78 93 0 132Z" fill="#ff601e" opacity=".13"/>
-            <use href="#unit" y="62"/><use href="#unit" y="31"/><use href="#unit"/>
-            <path transform="matrix(1 .5 -1 .5 0 0)" fill="currentColor" d="M-12-12H12V12H-12Z M-6-6V6H6V-6Z" fill-rule="evenodd"/>
-          </g>
-        </defs>
-        <g id="route-1" class="route" fill="none">
-          <path id="line-1" d="M270 153V283" stroke="#ff6625" stroke-width="4"/>
-          <use href="#line-1" stroke="white" stroke-width="2" stroke-dasharray="7 40" class="traffic"/>
-        </g>
-        <g id="route-2" class="route" fill="none">
-          <path id="line-2" d="M98 212v18l140 70" stroke="#ff6625" stroke-width="4"/>
-          <use href="#line-2" stroke="white" stroke-width="2" stroke-dasharray="7 40" class="traffic"/>
-        </g>
-        <g id="route-3" class="route" fill="none">
-          <path id="line-3" d="M442 212v18l-140 70" stroke="#ff6625" stroke-width="4"/>
-          <use href="#line-3" stroke="white" stroke-width="2" stroke-dasharray="7 40" class="traffic"/>
-        </g>
-        <use id="rack-1" href="#rack" x="270" y="43"/>
-        <use id="rack-2" href="#rack" x="98" y="115"/>
-        <use id="rack-3" href="#rack" x="442" y="115"/>
-        <g transform="translate(270 279)" stroke-linejoin="round">
-          <path fill="#cc3900" d="M-65 0 0 32 65 0V20L0 52-65 20Z"/>
-          <path fill="#ff611c" d="M-65 0 0 32V52L-65 20Z"/>
-          <path fill="#ff702d" stroke="#ffa37a" d="M-65 0 0-32 65 0 0 32Z"/>
-          <path stroke="white" stroke-width="4" fill="none" d="M-26-2-2-14l-2 8M26 2 2 14l2-8"/>
-          <path stroke="#572100" stroke-width="7" stroke-dasharray="6 3" d="M-57 14-8 39M8 39 57 14"/>
-        </g>
-      </svg>
-      <button data-pod="1" aria-describedby="demo-event">nginx-1 <span>Ready</span></button>
-      <button data-pod="2" aria-describedby="demo-event">nginx-2 <span>Ready</span></button>
-      <button data-pod="3" aria-describedby="demo-event">nginx-3 <span>Ready</span></button>
-      <p id="demo-event" role="status">Select a server to simulate pod recovery</p>
-    </aside>
-  </section>
-  <section id="work" aria-labelledby="work-title" class="section">
-    <div class="section-head"><h2 id="work-title">Experience</h2><p>T1 Cloud · Mar 2024 – Oct 2025</p></div>
-    <dl class="stack timeline">
-      <div><dt>Senior Shift Engineer<small class="mono">Apr–Oct 2025</small></dt><dd>Investigated compute, storage and network incidents. Built Bash and Python tooling, configured VPNs and NAT, and mentored L1 engineers.</dd></div>
-      <div><dt>Technical Support Engineer<small class="mono">Sep 2024 – Apr 2025</small></dt><dd>Monitored OpenStack, Ceph, VMware and cloud portal services with Zabbix and Grafana. Triaged customer reports and alerts, reviewed logs and escalated incidents.</dd></div>
-      <div><dt>Junior Technical Support Engineer<small class="mono">Mar–Aug 2024</small></dt><dd>Checked VM, volume and network health, handled routine OpenStack and Ceph operations, and automated standard checks with Bash.</dd></div>
-    </dl>
-    <div class="section-head"><h3>Selected operational work</h3></div>
-    <div class="workbench">
-      <div class="choices" role="group" aria-label="Areas of production experience">
-        <a class="choice selected" href="#incident" aria-current="true"><span class="mono">Infrastructure</span><strong>Incident response</strong></a>
-        <a class="choice" href="#automation"><span class="mono">Tooling</span><strong>Operations automation</strong></a>
-        <a class="choice" href="#network"><span class="mono">Cloud services</span><strong>Networking &amp; storage</strong></a>
-        <a class="choice" href="#support"><span class="mono">Team</span><strong>First-line support</strong></a>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#0B0E14" />
+    <meta
+      name="description"
+      content="Kristian Kogotkov, Senior Shift Engineer at T1 Cloud. Cloud operations, incident response, automation and reliability labs."
+    />
+    <title>Kristian Kogotkov — Site Reliability Engineering</title>
+    <link rel="icon" href="icon.png" />
+    <link rel="preload" href="fonts/jetbrains-mono.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="stylesheet" href="style.css?v=3" />
+    <script defer src="app.js?v=3"></script>
+  </head>
+  <body>
+    <a class="skip" href="#main">Skip to content</a>
+    <header>
+      <div class="wrap bar">
+        <a class="brand" href="#main"
+          ><svg width="37" height="32" viewBox="0 0 37 32" aria-hidden="true">
+            <path fill="currentColor" d="M1 2h7v28H1zM10 16 22 2h10L20 16l12 14H22z" /></svg
+          >kizu<span>.dev</span></a
+        >
+        <nav id="nav" aria-label="Sections">
+          <a href="#metrics">Metrics</a><a href="#work">Experience</a><a href="#stack">Stack</a
+          ><a href="#incidents">Cases</a><a href="#blog">Blog</a><a href="#contact">Contact</a>
+        </nav>
+        <div class="modes" role="group" aria-label="View mode">
+          <button id="hr" aria-pressed="true" title="Recruiter overview">HR</button>
+          <button id="sre" aria-pressed="false" title="Debug this page">&lt;/&gt; SRE Mode</button>
+        </div>
+        <button id="menu" aria-expanded="false" aria-controls="nav" aria-label="Toggle navigation">☰</button>
       </div>
-      <div class="work-details">
-        <article id="incident" class="work-card">
-          <h3>Incident response</h3>
-          <dl><div><dt>Scope</dt><dd>Compute, storage and network incidents across OpenStack, Ceph, VMware and Linux.</dd></div><div><dt>My role</dt><dd>Checked VM and volume state, reviewed Linux logs and investigated network reachability. Worked with the responsible teams to isolate failures and restore service.</dd></div><div><dt>Tools</dt><dd>OpenStack CLI · Linux · Zabbix · Grafana</dd></div></dl>
-        </article>
-        <article id="automation" class="work-card">
-          <h3>Operations automation</h3>
-          <dl><div><dt>Scope</dt><dd>Repeated resource lookups and maintenance workflows for the shift team.</dd></div><div><dt>My role</dt><dd>Built a VM lookup utility and scripts for routine artifact checks. The shift team used the tools daily for operational tasks.</dd></div><div><dt>Tools</dt><dd>Bash · Python · OpenStack CLI and API</dd></div></dl>
-        </article>
-        <article id="network" class="work-card">
-          <h3>Networking &amp; storage</h3>
-          <dl><div><dt>Network</dt><dd>Configured VPN tunnels, DNAT and SNAT, access rules and routing for cloud resources.</dd></div><div><dt>Storage</dt><dd>Managed Ceph S3 buckets and users and performed object storage operations.</dd></div><div><dt>Tools</dt><dd>OpenStack · awscli · s3cmd · rclone</dd></div></dl>
-        </article>
-        <article id="support" class="work-card">
-          <h3>First-line support</h3>
-          <dl><div><dt>Scope</dt><dd>Complex incidents escalated from first-line operations.</dd></div><div><dt>My role</dt><dd>Helped L1 engineers interpret alerts and logs, choose the next diagnostic checks and handle routine cloud operations. Completed T1’s mentor training in 2025.</dd></div><div><dt>Focus</dt><dd>Incident triage · Escalation · Mentoring</dd></div></dl>
-        </article>
+      <div id="debug" hidden>
+        <div class="wrap diagnostics">
+          <span id="fps">FPS …</span><span id="paint">FCP …</span><span id="api">API …</span>
+          <span>Browser → Cloudflare DNS → GitHub Pages</span>
+        </div>
       </div>
-    </div>
-  </section>
-  <section id="lab" aria-labelledby="lab-title" class="section">
-    <div class="section-head"><h2 id="lab-title">Lab projects</h2><p>Experiments in Linux, networking and high availability</p></div>
-    <div class="lab-grid">
-      <article class="project featured">
-        <div class="project-copy"><p class="mono status tested">Tested locally</p><h3>Custom WSL2 kernel &amp; tracing</h3><p>Built and booted a custom Linux 6.18 kernel for WSL2 with BPF, BTF and tracing support. Verified CPU profiling with perf and traced <code>openat</code> calls with bpftrace.</p><p class="mono tags"><span>WSL2</span><span>Linux</span><span>perf</span><span>bpftrace</span></p></div>
-        <div class="terminal"><div class="terminal-head">WSL2 · Profiling and tracing</div><pre><code><span class="prompt">$</span> uname -r
+    </header>
+    <main id="main">
+      <div class="hero-bg">
+        <div class="wrap hero">
+          <div>
+            <div class="health">
+              <i></i><span id="health">ALL SYSTEMS OPERATIONAL</span><span id="uptime">UPTIME 99.999%</span
+              ><small>SIM</small>
+            </div>
+            <h1>Kristian<br />Kogotkov<span>.</span></h1>
+            <p class="role">Site Reliability Engineer</p>
+            <p class="lead">
+              I keep cloud services running when traffic spikes and systems fail. Senior Shift Engineer at
+              <strong>T1 Cloud</strong>.
+            </p>
+            <div class="actions">
+              <a class="btn primary" href="Kristian-Kogotkov.pdf" download
+                ><svg viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 15v5h16v-5" /></svg>Download CV</a
+              >
+              <a class="btn" href="#contact"
+                ><svg viewBox="0 0 24 24"><path d="M2 5h20v14H2zM2 5l10 8L22 5" /></svg>Contact me</a
+              >
+            </div>
+          </div>
+          <section class="console" id="terminal" aria-label="Interactive terminal simulation">
+            <div class="titlebar">
+              <span class="lights"></span>kizu@portfolio: ~<button
+                id="expand"
+                aria-label="Expand terminal"
+                aria-pressed="false"
+              >
+                <svg viewBox="0 0 24 24"><path d="M4 10V4h6m4 0h6v6M4 14v6h6m4 0h6v-6" /></svg>
+              </button>
+            </div>
+            <div id="screen" tabindex="0">
+              <div id="log" role="log"></div>
+              <form id="shell">
+                <label for="cmd">❯</label
+                ><input
+                  id="cmd"
+                  maxlength="120"
+                  autocomplete="off"
+                  autocapitalize="off"
+                  spellcheck="false"
+                  aria-label="Enter terminal command"
+                  placeholder="Type a command…"
+                />
+              </form>
+            </div>
+            <div class="shortcuts">
+              <button data-cmd="help">help</button><button data-cmd="skills">skills</button
+              ><button data-cmd="incidents">incidents</button
+              ><button data-cmd="sudo hire-me">sudo hire-me</button>
+            </div>
+          </section>
+        </div>
+      </div>
+      <div class="wrap">
+        <section id="metrics" class="section">
+          <div class="heading">
+            <h2>
+              <svg viewBox="0 0 24 24"><path d="M1 12h5l4-9 4 18 4-9h5" /></svg>Live Metrics
+            </h2>
+            <span class="note">Simulated data · 24h</span>
+            <button id="outage">
+              <svg viewBox="0 0 24 24"><path d="M13 2 4 14h7l-1 8 10-13h-8z" /></svg>Simulate Outage
+            </button>
+          </div>
+          <p id="report" role="status"></p>
+          <div id="graphs" class="grid"></div>
+        </section>
+        <section class="section" id="work">
+          <div class="heading">
+            <h2>Experience</h2>
+            <span class="note">T1 Cloud</span>
+          </div>
+          <dl class="timeline">
+            <div>
+              <dt>Senior Shift Engineer <em>Current</em><small>Dec 2026 – Present</small></dt>
+              <dd>Returned to T1 Cloud for a second term in 24/7 cloud operations.</dd>
+            </div>
+            <div>
+              <dt>Senior Shift Engineer<small class="mono">Apr–Oct 2025</small></dt>
+              <dd>
+                Investigated compute, storage and network incidents. Built Bash and Python tooling, configured
+                VPNs and NAT, and mentored L1 engineers.
+              </dd>
+            </div>
+            <div>
+              <dt>Technical Support Engineer<small class="mono">Sep 2024 – Apr 2025</small></dt>
+              <dd>
+                Monitored OpenStack, Ceph, VMware and cloud portal services with Zabbix and Grafana. Triaged
+                customer reports and alerts, reviewed logs and escalated incidents.
+              </dd>
+            </div>
+            <div>
+              <dt>Junior Technical Support Engineer<small class="mono">Mar–Aug 2024</small></dt>
+              <dd>
+                Checked VM, volume and network health, handled routine OpenStack and Ceph operations, and
+                automated standard checks with Bash.
+              </dd>
+            </div>
+          </dl>
+        </section>
+        <section class="section" id="stack">
+          <h2>Infrastructure Matrix</h2>
+          <p>Solid tags show tools I’ve used at work or in labs. Dashed tags show areas for further study.</p>
+          <div class="matrix grid">
+            <article>
+              <h3>Orchestration</h3>
+              <div class="tags"><span>Kubernetes / K3s</span><span>Docker Compose</span></div>
+            </article>
+            <article>
+              <h3>Infrastructure as Code</h3>
+              <div class="tags">
+                <span>Ansible</span><span>OpenTofu</span><span>Vagrant</span
+                ><span class="study">Terraform</span>
+              </div>
+            </article>
+            <article>
+              <h3>Observability</h3>
+              <div class="tags">
+                <span>Grafana</span><span>Zabbix</span><span>bpftrace</span
+                ><span class="study">Prometheus</span><span class="study">OpenTelemetry</span
+                ><span class="study">ELK</span>
+              </div>
+            </article>
+            <article>
+              <h3>Cloud &amp; CI/CD</h3>
+              <div class="tags">
+                <span>OpenStack</span><span>GitLab CI</span><span class="study">AWS</span
+                ><span class="study">GCP</span><span class="study">Argo CD</span>
+              </div>
+            </article>
+            <article>
+              <h3>Systems &amp; Storage</h3>
+              <div class="tags">
+                <span>Linux</span><span>VMware</span><span>Ceph</span><span>S3</span><span>RBD</span>
+              </div>
+            </article>
+            <article>
+              <h3>Languages</h3>
+              <div class="tags">
+                <span>Python</span><span>Bash</span><span>SQL</span><span class="study">Go</span>
+              </div>
+            </article>
+          </div>
+        </section>
+        <section class="section" id="incidents">
+          <h2>Production War Stories</h2>
+          <p>Selected work at T1 Cloud. Counts describe the scope of each task.</p>
+          <div class="grid cases">
+            <article id="incident">
+              <small>01 / INCIDENT RESPONSE</small>
+              <h3>Unreachable VM</h3>
+              <p>
+                A failed connection alone couldn’t tell us whether the VM, storage or network was at fault.
+              </p>
+              <p>
+                <b>Approach</b> I compared instance and volume state with Linux logs and network reachability.
+              </p>
+              <p>
+                <b>Outcome</b> Checks across 3 infrastructure layers helped isolate faults and coordinate
+                recovery.
+              </p>
+            </article>
+            <article id="automation">
+              <small>02 / AUTOMATION</small>
+              <h3>Faster VM lookup</h3>
+              <p>Shift engineers repeated the same resource lookups during routine maintenance.</p>
+              <p>
+                <b>Approach</b> I built a VM lookup utility and scripted artifact checks using Bash, Python
+                and the OpenStack API.
+              </p>
+              <p><b>Outcome</b> The shift team used both workflows daily in 24/7 operations.</p>
+            </article>
+            <article id="network">
+              <small>03 / NETWORKING</small>
+              <h3>Cloud connectivity</h3>
+              <p>Cloud resources needed controlled access across network boundaries.</p>
+              <p>
+                <b>Approach</b> I configured VPN tunnels, routes and access rules, then mapped the required
+                traffic directions.
+              </p>
+              <p>
+                <b>Outcome</b> Configured 2 translation paths, DNAT for inbound connections and SNAT for
+                outbound traffic.
+              </p>
+            </article>
+          </div>
+        </section>
+        <section class="section lab-demo">
+          <div>
+            <small>INTERACTIVE LAB / K3S</small>
+            <h2>Replica recovery</h2>
+            <p>
+              Select one or more replicas to remove them from service. Watch the simulated controller restore
+              the desired count. No requests reach a real cluster.
+            </p>
+          </div>
+          <aside id="demo" aria-label="K3s replica recovery simulation" hidden>
+            <div class="readout">
+              <span>K3s / Simulation</span><strong id="replica-count" role="status">3 / 3 ready</strong>
+            </div>
+            <svg viewBox="0 0 540 360" aria-hidden="true" class="cluster">
+              <defs>
+                <pattern id="vents" width="4" height="4" patternUnits="userSpaceOnUse">
+                  <path stroke="#737478" d="M1 0v4" />
+                </pattern>
+                <linearGradient id="metal" x2="1" y2="1">
+                  <stop stop-color="#919aab" />
+                  <stop offset="1" stop-color="#343b49" />
+                </linearGradient>
+                <g id="unit" stroke="#111113" stroke-linejoin="round" stroke-width="1.5">
+                  <path fill="#222631" d="M-68 0 0 34 68 0v24L0 58l-68-34Z" />
+                  <path fill="#424956" d="M-68 0 0 34v24l-68-34Z" />
+                  <path fill="url(#metal)" d="M-68 0 0-34 68 0 0 34Z" />
+                  <path stroke="#bac2d0" stroke-width="1" fill="none" d="M-67 0 0 33 67 0" />
+                  <path transform="skewY(-26.565)" fill="url(#vents)" d="M6 39h56v14H6z" />
+                  <g transform="skewY(26.565)">
+                    <rect x="-62" y="40" width="33" height="12" rx="2" />
+                    <path stroke="#777" d="M-59 46h24" />
+                    <circle cx="-19" cy="46" r="2" fill="#aaa" stroke="none" />
+                    <circle cx="-10" cy="46" r="2.6" fill="currentColor" stroke="none" />
+                  </g>
+                </g>
+                <g id="rack">
+                  <path d="M-78 93 0 54 78 93 0 132Z" fill="#00ff94" opacity=".13" />
+                  <use href="#unit" y="62" />
+                  <use href="#unit" y="31" />
+                  <use href="#unit" />
+                  <path
+                    transform="matrix(1 .5 -1 .5 0 0)"
+                    fill="currentColor"
+                    d="M-12-12H12V12H-12Z M-6-6V6H6V-6Z"
+                    fill-rule="evenodd"
+                  />
+                </g>
+              </defs>
+              <g id="route-1" class="route" fill="none">
+                <path id="line-1" d="M270 153V283" stroke="#00ff94" stroke-width="4" />
+                <use href="#line-1" stroke="white" stroke-width="2" stroke-dasharray="7 40" class="traffic" />
+              </g>
+              <g id="route-2" class="route" fill="none">
+                <path id="line-2" d="M98 212v18l140 70" stroke="#00ff94" stroke-width="4" />
+                <use href="#line-2" stroke="white" stroke-width="2" stroke-dasharray="7 40" class="traffic" />
+              </g>
+              <g id="route-3" class="route" fill="none">
+                <path id="line-3" d="M442 212v18l-140 70" stroke="#00ff94" stroke-width="4" />
+                <use href="#line-3" stroke="white" stroke-width="2" stroke-dasharray="7 40" class="traffic" />
+              </g>
+              <use id="rack-1" href="#rack" x="270" y="43" />
+              <use id="rack-2" href="#rack" x="98" y="115" />
+              <use id="rack-3" href="#rack" x="442" y="115" />
+              <g transform="translate(270 279)" stroke-linejoin="round">
+                <path fill="#007458" d="M-65 0 0 32 65 0V20L0 52-65 20Z" />
+                <path fill="#00ba79" d="M-65 0 0 32V52L-65 20Z" />
+                <path fill="#00ff94" stroke="#9dffcf" d="M-65 0 0-32 65 0 0 32Z" />
+                <path stroke="#032821" stroke-width="4" fill="none" d="M-26-2-2-14l-2 8M26 2 2 14l2-8" />
+                <path stroke="#002c26" stroke-width="7" stroke-dasharray="6 3" d="M-57 14-8 39M8 39 57 14" />
+              </g>
+            </svg>
+            <button data-pod="1" aria-describedby="demo-event">nginx-1 <span>Ready</span></button>
+            <button data-pod="2" aria-describedby="demo-event">nginx-2 <span>Ready</span></button>
+            <button data-pod="3" aria-describedby="demo-event">nginx-3 <span>Ready</span></button>
+            <p id="demo-event" role="status">Select a server to simulate pod recovery</p>
+          </aside>
+        </section>
+        <section id="lab" aria-labelledby="lab-title" class="section">
+          <div class="section-head">
+            <h2 id="lab-title">Lab projects</h2>
+            <p>Experiments in Linux, networking and high availability</p>
+          </div>
+          <div class="lab-grid">
+            <article class="project featured">
+              <div class="project-copy">
+                <p class="mono status tested">Tested locally</p>
+                <h3>Custom WSL2 kernel &amp; tracing</h3>
+                <p>
+                  Built and booted a custom Linux 6.18 kernel for WSL2 with BPF, BTF and tracing support.
+                  Verified CPU profiling with perf and traced <code>openat</code> calls with bpftrace.
+                </p>
+                <p class="mono tags">
+                  <span>WSL2</span><span>Linux</span><span>perf</span><span>bpftrace</span>
+                </p>
+              </div>
+              <div class="terminal">
+                <div class="terminal-head">WSL2 · Profiling and tracing</div>
+                <pre><code><span class="prompt">$</span> uname -r
 <span class="result">6.18.58.1-microsoft-standard-WSL2-kizu</span>
 <span class="prompt">$</span> perf stat -- cat /etc/hostname
 <span class="prompt">$</span> bpftrace -e '
 tracepoint:syscalls:sys_enter_openat
-{ @[comm] = count(); }'</code></pre></div>
-      </article>
-      <article class="project"><svg class="lab-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5a8 3 0 1 0 16 0 8 3 0 1 0-16 0v14a8 3 0 0 0 16 0V5M4 12a8 3 0 0 0 16 0"/></svg><p class="mono status">In progress</p><h3>PostgreSQL high availability</h3><p>Designing a three-node Patroni cluster with etcd, PgBouncer and a single HAProxy entry point. Using Vagrant and Ansible to provision the lab. Failover testing is planned.</p><p class="mono tags"><span>PostgreSQL</span><span>Patroni</span><span>etcd</span><span>Ansible</span></p></article>
-      <article class="project"><svg class="lab-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M2 7l10-5 10 5-10 5zM2 12l10 5 10-5M2 17l10 5 10-5"/></svg><p class="mono status tested">Tested locally</p><h3>Ceph distributed storage</h3><p>Built a three-node home cluster to test quorum, node failures, S3 and block storage with separate client and cluster networks.</p><p class="mono tags"><span>Ceph</span><span>RBD</span><span>S3</span><span>Quorum</span></p></article>
-      <article class="project"><svg class="lab-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 2h6v6H9zM2 16h6v6H2zM16 16h6v6h-6zM12 8v4M5 16v-4h14v4"/></svg><p class="mono status tested">Tested locally</p><h3>Kubernetes service networking</h3><p>Ran three Nginx replicas on K3s behind a ClusterIP service and verified service discovery from a BusyBox pod.</p><p class="mono tags"><span>K3s</span><span>ClusterIP</span><span>CoreDNS</span></p><a class="try" href="#demo">Try replica recovery ↑</a></article>
-      <article class="project"><svg class="lab-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 6l-5 6 5 6M17 6l5 6-5 6M14 3l-4 18"/></svg><p class="mono status">Academic project</p><h3>Backend &amp; deployment</h3><p>Built a FastAPI project with SQLite and PostgreSQL. Explored container deployment with Docker Compose and Linux service management with systemd.</p><p class="mono tags"><span>FastAPI</span><span>SQL</span><span>Docker Compose</span><span>systemd</span></p></article>
-    </div>
-  </section>
-  <section id="stack" aria-labelledby="stack-title" class="section">
-    <div class="section-head"><h2 id="stack-title">Engineering stack</h2></div>
-    <dl class="stack">
-      <div><dt>Cloud operations</dt><dd>OpenStack, Ceph, VMware, Linux, Grafana, Zabbix</dd></div>
-      <div><dt>Automation at work</dt><dd>Bash, Python, OpenStack CLI and API, GitLab CI/CD</dd></div>
-      <div><dt>Lab tools</dt><dd>perf, bpftrace, K3s, Docker Compose, Ansible, OpenTofu, Vagrant, Patroni</dd></div>
-    </dl>
-  </section>
-  <section id="education" aria-labelledby="education-title" class="section">
-    <div class="section-head"><h2 id="education-title">Education</h2></div>
-    <dl class="stack">
-      <div><dt>MTUCI</dt><dd>Bachelor’s program in Information Systems and Technologies, DevSecOps Engineering track · Expected 2030</dd></div>
-      <div><dt>College of Communications No. 54</dt><dd>Vocational diploma in Information Systems and Programming · 2025</dd></div>
-    </dl>
-  </section>
-  <section id="terminal" aria-labelledby="terminal-title" class="section" hidden>
-    <div class="section-head"><h2 id="terminal-title">Portfolio terminal</h2></div>
-    <div class="terminal">
-      <div class="terminal-head">kizu@portfolio</div>
-      <div class="terminal-body">
-        <pre id="terminal-output" aria-live="polite">Type help to list supported commands.</pre>
-        <form id="terminal-form"><label for="terminal-input" class="mono">kizu:~$</label><input id="terminal-input" autocomplete="off" spellcheck="false" aria-label="Portfolio command" placeholder="help"><button type="submit">Run</button></form>
-        <div class="terminal-shortcuts" aria-label="Suggested commands">
-          <button type="button" data-command="experience">experience</button><button type="button" data-command="projects">projects</button><button type="button" data-command="contact">contact</button>
+{ @[comm] = count(); }'</code></pre>
+              </div>
+            </article>
+            <article class="project">
+              <svg class="lab-icon" viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M4 5a8 3 0 1 0 16 0 8 3 0 1 0-16 0v14a8 3 0 0 0 16 0V5M4 12a8 3 0 0 0 16 0" />
+              </svg>
+              <p class="mono status">In progress</p>
+              <h3>PostgreSQL high availability</h3>
+              <p>
+                Designing a three-node Patroni cluster with etcd, PgBouncer and a single HAProxy entry point.
+                Using Vagrant and Ansible to provision the lab. Failover testing is planned.
+              </p>
+              <p class="mono tags">
+                <span>PostgreSQL</span><span>Patroni</span><span>etcd</span><span>Ansible</span>
+              </p>
+            </article>
+            <article class="project">
+              <svg class="lab-icon" viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M2 7l10-5 10 5-10 5zM2 12l10 5 10-5M2 17l10 5 10-5" />
+              </svg>
+              <p class="mono status tested">Tested locally</p>
+              <h3>Ceph distributed storage</h3>
+              <p>
+                Built a three-node home cluster to test quorum, node failures, S3 and block storage with
+                separate client and cluster networks.
+              </p>
+              <p class="mono tags"><span>Ceph</span><span>RBD</span><span>S3</span><span>Quorum</span></p>
+            </article>
+            <article class="project">
+              <svg class="lab-icon" viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M9 2h6v6H9zM2 16h6v6H2zM16 16h6v6h-6zM12 8v4M5 16v-4h14v4" />
+              </svg>
+              <p class="mono status tested">Tested locally</p>
+              <h3>Kubernetes service networking</h3>
+              <p>
+                Ran three Nginx replicas on K3s behind a ClusterIP service and verified service discovery from
+                a BusyBox pod.
+              </p>
+              <p class="mono tags"><span>K3s</span><span>ClusterIP</span><span>CoreDNS</span></p>
+              <a class="try" href="#demo">Try replica recovery ↑</a>
+            </article>
+            <article class="project">
+              <svg class="lab-icon" viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M7 6l-5 6 5 6M17 6l5 6-5 6M14 3l-4 18" />
+              </svg>
+              <p class="mono status">Academic project</p>
+              <h3>Backend &amp; deployment</h3>
+              <p>
+                Built a FastAPI project with SQLite and PostgreSQL. Explored container deployment with Docker
+                Compose and Linux service management with systemd.
+              </p>
+              <p class="mono tags">
+                <span>FastAPI</span><span>SQL</span><span>Docker Compose</span><span>systemd</span>
+              </p>
+            </article>
+          </div>
+        </section>
+        <section id="education" aria-labelledby="education-title" class="section">
+          <div class="section-head"><h2 id="education-title">Education</h2></div>
+          <dl class="stack">
+            <div>
+              <dt>MTUCI</dt>
+              <dd>
+                Bachelor’s program in Information Systems and Technologies, DevSecOps Engineering track ·
+                Expected 2030
+              </dd>
+            </div>
+            <div>
+              <dt>College of Communications No. 54</dt>
+              <dd>Vocational diploma in Information Systems and Programming · 2025</dd>
+            </div>
+          </dl>
+        </section>
+        <section class="section" id="blog">
+          <h2>Postmortems &amp; Notes</h2>
+          <details>
+            <summary><small>01 / KUBERNETES</small>Why a Service can resolve and still fail</summary>
+            <p>
+              In my K3s lab, a BusyBox pod could resolve the Nginx Service name. DNS tells me where the
+              Service lives, but it doesn't prove that a backend can accept traffic.
+            </p>
+            <p>
+              My next check is the EndpointSlice for that Service. If it has no ready addresses, I compare the
+              selector to the pod labels and inspect readiness events. If it has addresses, I compare the
+              target port to the listener inside the pod. Only then do I move down to packet routing.
+            </p>
+          </details>
+          <details>
+            <summary><small>02 / STORAGE</small>Ceph quorum is only half the story</summary>
+            <p>
+              A three-monitor deployment can keep quorum with two monitors. That says nothing about whether a
+              particular object has enough available copies to accept writes.
+            </p>
+            <p>
+              When testing a node failure, I check monitor quorum, placement group states and the pool’s
+              minimum replica count separately. I also verify a client read and write. A healthy control plane
+              alone would miss a blocked data path.
+            </p>
+          </details>
+          <details>
+            <summary><small>03 / SIMULATED POSTMORTEM</small>Three healthy pods, one shared failure</summary>
+            <p>
+              In the dashboard scenario all three endpoints disappear together. The request latency line drops
+              because there are no successful samples. Treating missing values as fast requests would hide the
+              outage.
+            </p>
+            <p>
+              Recovery starts after three seconds. The simulation marks the service healthy once all three
+              endpoints return. In production I would also verify a client request and alert on missing
+              samples alongside error rate.
+            </p>
+          </details>
+        </section>
+      </div>
+    </main>
+    <footer id="contact">
+      <div class="wrap">
+        <h2>Get in touch<span>.</span></h2>
+        <div class="actions">
+          <a id="email" href="mailto:kizuhara.dev@gmail.com">kizuhara.dev@gmail.com</a>
+          <button id="copy" aria-label="Copy email">
+            <svg viewBox="0 0 24 24"><path d="M8 8h13v13H8zM15 5V2H2v13h3" /></svg>
+          </button>
+          <a href="https://github.com/kkizuh">GitHub ↗</a>
+          <a href="https://www.linkedin.com/in/kizu">LinkedIn ↗</a>
+          <a href="https://t.me/rootkiz">Telegram ↗</a>
+          <a href="#main">Back to top ↑</a>
         </div>
       </div>
-    </div>
-  </section>
-  <section id="contact" aria-labelledby="contact-title" class="section">
-    <div class="section-head"><h2 id="contact-title">Contact</h2><p>Cloud Operations · SRE · DevOps</p></div>
-    <dl class="stack">
-      <div><dt>Email</dt><dd><a href="mailto:kizuhara.dev@gmail.com">kizuhara.dev@gmail.com</a></dd></div>
-      <div><dt>Telegram</dt><dd><a href="https://t.me/rootkiz">@rootkiz</a></dd></div>
-    </dl>
-  </section>
-</main>
-<dialog id="command-menu" aria-labelledby="command-title">
-  <h2 id="command-title">Jump to</h2>
-  <nav aria-label="Command menu"><a href="#work">Experience</a><a href="#lab">Projects</a><a href="#stack">Stack</a><a href="#demo">Replica demo</a><a href="#terminal">Terminal</a><a href="#contact">Contact</a></nav>
-  <form method="dialog"><button type="submit">Close</button></form>
-</dialog>
-<footer class="wrap footer"><span>KIZU · Kristian Kogotkov</span><a href="#main">Back to top</a></footer>
-</body>
+    </footer>
+    <div id="toast" role="status"></div>
+  </body>
 </html>

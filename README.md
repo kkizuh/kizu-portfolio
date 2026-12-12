@@ -1,2 +1,15 @@
-# kizu-portfolio
-Cloud Operations and SRE engineering portfolio
+# Kristian Kogotkov · SRE portfolio
+
+Static HTML, CSS and JavaScript for GitHub Pages. No build or external runtime dependencies.
+
+## Run locally
+
+From the repository root run `python3 -m http.server 8000 --bind 127.0.0.1` and open `http://127.0.0.1:8000/`. Localhost or HTTPS is required for clipboard access.
+
+## Interaction design
+
+- HR is the default view. The current position, CV and contacts are immediately accessible.
+- SRE Mode measures animation frames, the browser's first contentful paint and a same-origin GET of status.json. This tests static file delivery only. Switching back stops the frame loop.
+- The terminal accepts a whitelist of local commands. Type help to see them. No shell is connected.
+- The dashboard uses synthetic data. Hover, touch or use arrow keys to inspect samples. Simulate Outage shows three seconds without endpoints and a one-second recovery. The independent replica lab lets visitors remove individual pods.
+- Update the employment timeline, PDF and terminal text together. Keep CNAME and .nojekyll intact when deploying. Fontsource variable fonts are bundled with their licenses under fonts/.
