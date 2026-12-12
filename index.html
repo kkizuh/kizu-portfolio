@@ -3,121 +3,90 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="theme-color" content="#080f1d">
+<meta name="theme-color" content="#0e1014">
 <meta name="description" content="Kristian Kogotkov, Cloud Operations Engineer. T1 Cloud experience with OpenStack, Ceph and VMware. Infrastructure automation and reliability labs.">
-<title>KIZU / Midnight — Kristian Kogotkov</title>
-<link rel="stylesheet" href="style.css">
+<title>KIZU / Cloud Operations & SRE — Kristian Kogotkov</title>
+<link rel="stylesheet" href="style.css?v=2">
 <link rel="icon" type="image/png" href="/icon.png">
-<script defer src="app.js"></script>
-<style>
-
-:root {
-  --bg: #080f1d;
-  --panel: #101c30;
-  --line: #293e58;
-  --ink: #f1f6fd;
-  --muted: #b4c6dd;
-  --accent: #72e4db;
-  --amber: #f6c87e;
-  font-family: "Segoe UI", system-ui, sans-serif;
-}
-body {
-  background: radial-gradient(ellipse 60rem 42rem at 84% 10rem, #152b4a 0%, transparent 75%), var(--bg);
-}
-.top { background: #080f1dec; position: sticky; top: 0; z-index: 3; backdrop-filter: blur(14px); }
-.top-inner { min-height: 4.25rem; }
-.brand-mark { background: transparent; border: 1px solid var(--accent); color: var(--accent); border-radius: .55rem; }
-nav a { font-family: var(--mono); font-size: .875rem; }
-section, article { scroll-margin-top: 5.8rem; }
-.hero { position: relative; gap: clamp(1.5rem, 5vw, 5rem); padding-block: clamp(3.75rem, 9vw, 8rem); }
-.hero::before {
-  content: ""; position: absolute; z-index: -1; inset: 0;
-  background-image: radial-gradient(circle, #5e86b85c 1px, transparent 1.5px);
-  background-size: 24px 24px; mask-image: linear-gradient(90deg, transparent, black);
-}
-h1 { font-size: clamp(3.3rem, 8vw, 7rem); letter-spacing: -.08em; line-height: .95; }
-h1 span { display: block; color: var(--accent); }
-.amber, .demo-panel strong { color: var(--amber); }
-.environment, .project, .work-card, .terminal, .demo-panel { border-radius: .85rem; }
-.environment { border: 1px solid var(--line); box-shadow: 0 1.4rem 4rem #0005; }
-.console-note { border-top: 1px solid var(--line); padding-top: .78rem; margin-top: .25rem; color: var(--muted); }
-.button, button, kbd { border-radius: .45rem; }
-.primary:hover { background: #a4f7ee; }
-.timeline { padding-left: 1.3rem; border-left: 1px solid var(--line); }
-.timeline div { position: relative; }
-.timeline div::before {
-  content: ""; position: absolute; width: .55rem; height: .55rem; border-radius: 50%; background: var(--accent); top: 1.17rem; left: -1.6rem;
-}
-.timeline small { display: block; font-weight: 400; color: var(--amber); margin-top: .2rem; }
-.choice { border-radius: .45rem; }
-button { color: var(--ink); background: var(--panel); border: 1px solid var(--line); padding: .6rem .85rem; font: inherit; cursor: pointer; }
-button:hover { border-color: var(--accent); }
-.command-key { font: .875rem var(--mono); white-space: nowrap; }
-kbd { font: inherit; color: var(--accent); background: var(--bg); padding: .12rem .25rem; }
-.terminal { background: #070d17; }
-.terminal-body { padding: 1rem; }
-.terminal-body pre { padding: 0 0 1rem; min-height: 4rem; }
-#terminal-form { display: flex; gap: .7rem; flex-wrap: wrap; align-items: center; }
-#terminal-form label { color: var(--accent); }
-#terminal-input { flex: 1 1 10rem; min-width: 0; color: var(--ink); background: var(--bg); border: 1px solid var(--line); padding: .55rem .65rem; border-radius: .4rem; font: 1rem var(--mono); }
-.terminal-shortcuts { display: flex; flex-wrap: wrap; gap: .5rem; margin-top: .85rem; }
-.terminal-shortcuts button { font: .875rem var(--mono); }
-.demo-panel { border: 1px solid var(--line); background: var(--panel); padding: clamp(1.1rem, 3vw, 2rem); }
-.demo-top { display: flex; flex-wrap: wrap; justify-content: space-between; gap: .65rem; color: var(--muted); }
-.replicas { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: .5rem; margin-block: 1rem; }
-.replicas button { padding-inline: .35rem; font: .875rem/1.5 var(--mono); background: var(--bg); }
-.replicas span { display: block; color: var(--accent); }
-.replicas button[aria-disabled="true"] span { color: var(--amber); }
-#demo-note, #demo-event { color: var(--muted); }
-#demo-event:not(:empty) { margin-top: .65rem; }
-dialog { width: min(27rem, calc(100% - 2rem)); border: 1px solid var(--line); border-radius: .85rem; background: var(--panel); color: var(--ink); padding: 1.5rem; }
-dialog::backdrop { background: #03060cc9; }
-dialog nav { align-items: stretch; display: grid; gap: .55rem; margin-block: 1rem; }
-dialog nav a { padding: .35rem 0; }
-#contact dd { overflow-wrap: anywhere; }
-@media (max-width: 760px) {
-  .top-inner { display: grid; grid-template-columns: 1fr auto; gap: .7rem; }
-  .top-inner nav { grid-column: 1 / -1; grid-row: 2; }
-  .command-key { grid-column: 2; grid-row: 1; }
-  section, article { scroll-margin-top: 8.5rem; }
-}
-</style>
+<script defer src="app.js?v=2"></script>
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
 <header class="top"><div class="wrap top-inner">
-  <a class="brand" href="#main"><span class="brand-mark" aria-hidden="true">K_</span><span>KIZU <small>Engineering portfolio</small></span></a>
-  <nav aria-label="Main navigation"><a href="#work">Experience</a><a href="#lab">Lab projects</a><a href="#stack">Stack</a><a href="#demo">Demo</a><a href="#contact">Contact</a></nav>
-  <button type="button" class="command-key" id="open-command" hidden>Commands <kbd>Ctrl K</kbd></button>
+  <a class="brand" href="#main"><svg width="35" height="32" viewBox="0 0 35 32" aria-hidden="true"><path fill="#fa5519" d="M1 1h8v30H1zM10 16 22 1h11L20 16l13 15H22z"/></svg>KIZU</a>
+  <nav aria-label="Main navigation"><a href="#work">Experience</a><a href="#lab">Projects</a><a href="#stack">Stack</a><a href="#terminal">Terminal</a></nav>
+  <div class="tools"><button id="open-command" hidden aria-label="Jump to section" aria-haspopup="dialog"><kbd>Ctrl K</kbd><span>Menu</span></button><a class="button" href="#contact">Get in touch <svg width="14" height="14" viewBox="0 0 16 16" aria-hidden="true"><path d="M2 14 14 2M3 2h11v11" fill="none" stroke="currentColor" stroke-width="1.8"/></svg></a></div>
 </div></header>
 <main id="main" class="wrap">
   <section class="hero" aria-labelledby="name">
     <div>
-      <p class="mono eyebrow">Cloud Operations Engineer <span class="amber">/</span> SRE portfolio</p>
-      <h1 id="name">Kristian <span>Kogotkov</span></h1>
-      <p class="intro">I supported OpenStack, Ceph and VMware in a 24/7 operations rotation at T1 Cloud. I progressed from junior support to senior shift engineer, investigated infrastructure incidents and built tools the shift team used daily.</p>
-      <div class="actions"><a class="button primary" href="#work">Explore experience</a><a class="button" href="https://t.me/rootkiz">Telegram</a><a class="button" href="mailto:kizuhara.dev@gmail.com">Email</a></div>
+      <p class="mono eyebrow">Cloud Operations / SRE</p>
+      <h1 id="name">Kristian<br>Kogotkov<span>.</span></h1>
+      <p class="intro">I troubleshoot cloud infrastructure and automate routine checks. At T1 Cloud, I worked on OpenStack, Ceph and VMware in a 24/7 operations team.</p>
+      <div class="actions"><a class="button primary" href="#lab">View projects <b>↓</b></a><a class="button" href="#terminal"><code>&gt;_</code> Open terminal</a></div>
     </div>
-    <aside class="environment" aria-labelledby="environment-title">
-      <p class="mono eyebrow" id="environment-title">T1 Cloud / Production experience</p>
-      <h2>Inside the shift</h2>
-      <dl>
-        <div><dt>Compute</dt><dd>OpenStack · VMware</dd></div>
-        <div><dt>Storage</dt><dd>Ceph · S3</dd></div>
-        <div><dt>Monitoring</dt><dd>Grafana · Zabbix</dd></div>
-        <div><dt>Automation</dt><dd>Bash · Python</dd></div>
-      </dl>
-      <p class="console-note mono"><span class="amber">Period</span> Mar 2024 – Oct 2025</p>
+    <aside id="demo" aria-label="K3s replica recovery simulation" hidden>
+      <div class="readout"><span>K3s / Simulation</span><strong id="replica-count" role="status">3 / 3 ready</strong></div>
+      <svg viewBox="0 0 540 360" aria-hidden="true" class="cluster">
+        <defs>
+          <pattern id="vents" width="4" height="4" patternUnits="userSpaceOnUse"><path stroke="#737478" d="M1 0v4"/></pattern>
+          <linearGradient id="metal" x2="1" y2="1"><stop stop-color="#919aab"/><stop offset="1" stop-color="#343b49"/></linearGradient>
+          <g id="unit" stroke="#111113" stroke-linejoin="round" stroke-width="1.5">
+            <path fill="#222631" d="M-68 0 0 34 68 0v24L0 58l-68-34Z"/>
+            <path fill="#424956" d="M-68 0 0 34v24l-68-34Z"/>
+            <path fill="url(#metal)" d="M-68 0 0-34 68 0 0 34Z"/>
+            <path stroke="#bac2d0" stroke-width="1" fill="none" d="M-67 0 0 33 67 0"/>
+            <path transform="skewY(-26.565)" fill="url(#vents)" d="M6 39h56v14H6z"/>
+            <g transform="skewY(26.565)">
+              <rect x="-62" y="40" width="33" height="12" rx="2"/>
+              <path stroke="#777" d="M-59 46h24"/>
+              <circle cx="-19" cy="46" r="2" fill="#aaa" stroke="none"/>
+              <circle cx="-10" cy="46" r="2.6" fill="currentColor" stroke="none"/>
+            </g>
+          </g>
+          <g id="rack">
+            <path d="M-78 93 0 54 78 93 0 132Z" fill="#ff601e" opacity=".13"/>
+            <use href="#unit" y="62"/><use href="#unit" y="31"/><use href="#unit"/>
+            <path transform="matrix(1 .5 -1 .5 0 0)" fill="currentColor" d="M-12-12H12V12H-12Z M-6-6V6H6V-6Z" fill-rule="evenodd"/>
+          </g>
+        </defs>
+        <g id="route-1" class="route" fill="none">
+          <path id="line-1" d="M270 153V283" stroke="#ff6625" stroke-width="4"/>
+          <use href="#line-1" stroke="white" stroke-width="2" stroke-dasharray="7 40" class="traffic"/>
+        </g>
+        <g id="route-2" class="route" fill="none">
+          <path id="line-2" d="M98 212v18l140 70" stroke="#ff6625" stroke-width="4"/>
+          <use href="#line-2" stroke="white" stroke-width="2" stroke-dasharray="7 40" class="traffic"/>
+        </g>
+        <g id="route-3" class="route" fill="none">
+          <path id="line-3" d="M442 212v18l-140 70" stroke="#ff6625" stroke-width="4"/>
+          <use href="#line-3" stroke="white" stroke-width="2" stroke-dasharray="7 40" class="traffic"/>
+        </g>
+        <use id="rack-1" href="#rack" x="270" y="43"/>
+        <use id="rack-2" href="#rack" x="98" y="115"/>
+        <use id="rack-3" href="#rack" x="442" y="115"/>
+        <g transform="translate(270 279)" stroke-linejoin="round">
+          <path fill="#cc3900" d="M-65 0 0 32 65 0V20L0 52-65 20Z"/>
+          <path fill="#ff611c" d="M-65 0 0 32V52L-65 20Z"/>
+          <path fill="#ff702d" stroke="#ffa37a" d="M-65 0 0-32 65 0 0 32Z"/>
+          <path stroke="white" stroke-width="4" fill="none" d="M-26-2-2-14l-2 8M26 2 2 14l2-8"/>
+          <path stroke="#572100" stroke-width="7" stroke-dasharray="6 3" d="M-57 14-8 39M8 39 57 14"/>
+        </g>
+      </svg>
+      <button data-pod="1" aria-describedby="demo-event">nginx-1 <span>Ready</span></button>
+      <button data-pod="2" aria-describedby="demo-event">nginx-2 <span>Ready</span></button>
+      <button data-pod="3" aria-describedby="demo-event">nginx-3 <span>Ready</span></button>
+      <p id="demo-event" role="status">Select a server to simulate pod recovery</p>
     </aside>
   </section>
   <section id="work" aria-labelledby="work-title" class="section">
-    <div class="section-head"><h2 id="work-title">Production experience</h2><p>T1 Cloud · Mar 2024 – Oct 2025</p></div>
+    <div class="section-head"><h2 id="work-title">Experience</h2><p>T1 Cloud · Mar 2024 – Oct 2025</p></div>
     <dl class="stack timeline">
-      <div><dt>Senior Shift Engineer<small class="mono"> · Apr–Oct 2025</small></dt><dd>Investigated compute, storage and network incidents. Built Bash and Python tooling, configured VPNs and NAT, and mentored L1 engineers.</dd></div>
-      <div><dt>Technical Support Engineer<small class="mono"> · Sep 2024 – Apr 2025</small></dt><dd>Monitored OpenStack, Ceph, VMware and cloud portal services with Zabbix and Grafana. Triaged customer reports and alerts, reviewed logs and escalated incidents.</dd></div>
-      <div><dt>Junior Technical Support Engineer<small class="mono"> · Mar–Aug 2024</small></dt><dd>Checked VM, volume and network health, handled routine OpenStack and Ceph operations, and automated standard checks with Bash.</dd></div>
+      <div><dt>Senior Shift Engineer<small class="mono">Apr–Oct 2025</small></dt><dd>Investigated compute, storage and network incidents. Built Bash and Python tooling, configured VPNs and NAT, and mentored L1 engineers.</dd></div>
+      <div><dt>Technical Support Engineer<small class="mono">Sep 2024 – Apr 2025</small></dt><dd>Monitored OpenStack, Ceph, VMware and cloud portal services with Zabbix and Grafana. Triaged customer reports and alerts, reviewed logs and escalated incidents.</dd></div>
+      <div><dt>Junior Technical Support Engineer<small class="mono">Mar–Aug 2024</small></dt><dd>Checked VM, volume and network health, handled routine OpenStack and Ceph operations, and automated standard checks with Bash.</dd></div>
     </dl>
-    <div class="section-head" style="margin-top:1.75rem"><h3>Selected operational work</h3></div>
+    <div class="section-head"><h3>Selected operational work</h3></div>
     <div class="workbench">
       <div class="choices" role="group" aria-label="Areas of production experience">
         <a class="choice selected" href="#incident" aria-current="true"><span class="mono">Infrastructure</span><strong>Incident response</strong></a>
@@ -149,7 +118,7 @@ dialog nav a { padding: .35rem 0; }
     <div class="section-head"><h2 id="lab-title">Lab projects</h2><p>Experiments in Linux, networking and high availability</p></div>
     <div class="lab-grid">
       <article class="project featured">
-        <div class="project-copy"><p class="mono status">Tested locally</p><h3>Custom WSL2 kernel &amp; tracing</h3><p>Built and booted a custom Linux 6.18 kernel for WSL2 with BPF, BTF and tracing support. Verified CPU profiling with perf and traced <code>openat</code> calls with bpftrace.</p><p class="mono tags">WSL2 / Linux / perf / bpftrace</p></div>
+        <div class="project-copy"><p class="mono status tested">Tested locally</p><h3>Custom WSL2 kernel &amp; tracing</h3><p>Built and booted a custom Linux 6.18 kernel for WSL2 with BPF, BTF and tracing support. Verified CPU profiling with perf and traced <code>openat</code> calls with bpftrace.</p><p class="mono tags"><span>WSL2</span><span>Linux</span><span>perf</span><span>bpftrace</span></p></div>
         <div class="terminal"><div class="terminal-head">WSL2 · Profiling and tracing</div><pre><code><span class="prompt">$</span> uname -r
 <span class="result">6.18.58.1-microsoft-standard-WSL2-kizu</span>
 <span class="prompt">$</span> perf stat -- cat /etc/hostname
@@ -157,10 +126,10 @@ dialog nav a { padding: .35rem 0; }
 tracepoint:syscalls:sys_enter_openat
 { @[comm] = count(); }'</code></pre></div>
       </article>
-      <article class="project"><p class="mono status">In progress</p><h3>PostgreSQL high availability</h3><p>Designing a three-node Patroni cluster with etcd, PgBouncer and a single HAProxy entry point. Using Vagrant and Ansible to provision the lab. Failover testing is planned.</p><p class="mono tags">PostgreSQL / Patroni / etcd / Ansible</p></article>
-      <article class="project"><p class="mono status">Tested locally</p><h3>Ceph distributed storage</h3><p>Built a three-node home cluster to test quorum, node failures, S3 and block storage with separate client and cluster networks.</p><p class="mono tags">Ceph / RBD / S3 / Quorum</p></article>
-      <article class="project"><p class="mono status">Tested locally</p><h3>Kubernetes service networking</h3><p>Ran three Nginx replicas on K3s behind a ClusterIP service and verified service discovery from a BusyBox pod.</p><p class="mono tags">K3s / ClusterIP / CoreDNS</p></article>
-      <article class="project"><p class="mono status">Academic project</p><h3>Backend &amp; deployment</h3><p>Built a FastAPI project with SQLite and PostgreSQL. Explored container deployment with Docker Compose and Linux service management with systemd.</p><p class="mono tags">FastAPI / SQL / Docker Compose / systemd</p></article>
+      <article class="project"><svg class="lab-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5a8 3 0 1 0 16 0 8 3 0 1 0-16 0v14a8 3 0 0 0 16 0V5M4 12a8 3 0 0 0 16 0"/></svg><p class="mono status">In progress</p><h3>PostgreSQL high availability</h3><p>Designing a three-node Patroni cluster with etcd, PgBouncer and a single HAProxy entry point. Using Vagrant and Ansible to provision the lab. Failover testing is planned.</p><p class="mono tags"><span>PostgreSQL</span><span>Patroni</span><span>etcd</span><span>Ansible</span></p></article>
+      <article class="project"><svg class="lab-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M2 7l10-5 10 5-10 5zM2 12l10 5 10-5M2 17l10 5 10-5"/></svg><p class="mono status tested">Tested locally</p><h3>Ceph distributed storage</h3><p>Built a three-node home cluster to test quorum, node failures, S3 and block storage with separate client and cluster networks.</p><p class="mono tags"><span>Ceph</span><span>RBD</span><span>S3</span><span>Quorum</span></p></article>
+      <article class="project"><svg class="lab-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 2h6v6H9zM2 16h6v6H2zM16 16h6v6h-6zM12 8v4M5 16v-4h14v4"/></svg><p class="mono status tested">Tested locally</p><h3>Kubernetes service networking</h3><p>Ran three Nginx replicas on K3s behind a ClusterIP service and verified service discovery from a BusyBox pod.</p><p class="mono tags"><span>K3s</span><span>ClusterIP</span><span>CoreDNS</span></p><a class="try" href="#demo">Try replica recovery ↑</a></article>
+      <article class="project"><svg class="lab-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 6l-5 6 5 6M17 6l5 6-5 6M14 3l-4 18"/></svg><p class="mono status">Academic project</p><h3>Backend &amp; deployment</h3><p>Built a FastAPI project with SQLite and PostgreSQL. Explored container deployment with Docker Compose and Linux service management with systemd.</p><p class="mono tags"><span>FastAPI</span><span>SQL</span><span>Docker Compose</span><span>systemd</span></p></article>
     </div>
   </section>
   <section id="stack" aria-labelledby="stack-title" class="section">
@@ -171,31 +140,11 @@ tracepoint:syscalls:sys_enter_openat
       <div><dt>Lab tools</dt><dd>perf, bpftrace, K3s, Docker Compose, Ansible, OpenTofu, Vagrant, Patroni</dd></div>
     </dl>
   </section>
-  <section id="demo" aria-labelledby="demo-title" class="section" hidden>
-    <div class="section-head"><h2 id="demo-title">Replica recovery</h2><p>Browser simulation based on my three-replica Nginx lab</p></div>
-    <div class="demo-panel">
-      <div class="demo-top"><span class="mono">K3s / Nginx Deployment</span><strong id="replica-count" role="status">3 / 3 ready</strong></div>
-      <div class="replicas" aria-label="Simulated Nginx replicas">
-        <button type="button" data-pod="1">nginx-1 <span>Ready</span></button>
-        <button type="button" data-pod="2">nginx-2 <span>Ready</span></button>
-        <button type="button" data-pod="3">nginx-3 <span>Ready</span></button>
-      </div>
-      <p id="demo-note">Select a replica to simulate its deletion. The Deployment controller creates a replacement to restore the desired count.</p>
-      <p id="demo-event" class="mono" role="status"></p>
-    </div>
-  </section>
   <section id="education" aria-labelledby="education-title" class="section">
     <div class="section-head"><h2 id="education-title">Education</h2></div>
     <dl class="stack">
       <div><dt>MTUCI</dt><dd>Bachelor’s program in Information Systems and Technologies, DevSecOps Engineering track · Expected 2030</dd></div>
       <div><dt>College of Communications No. 54</dt><dd>Vocational diploma in Information Systems and Programming · 2025</dd></div>
-    </dl>
-  </section>
-  <section id="contact" aria-labelledby="contact-title" class="section">
-    <div class="section-head"><h2 id="contact-title">Contact</h2><p>Cloud Operations · SRE · DevOps</p></div>
-    <dl class="stack">
-      <div><dt>Email</dt><dd><a href="mailto:kizuhara.dev@gmail.com">kizuhara.dev@gmail.com</a></dd></div>
-      <div><dt>Telegram</dt><dd><a href="https://t.me/rootkiz">@rootkiz</a></dd></div>
     </dl>
   </section>
   <section id="terminal" aria-labelledby="terminal-title" class="section" hidden>
@@ -211,6 +160,13 @@ tracepoint:syscalls:sys_enter_openat
       </div>
     </div>
   </section>
+  <section id="contact" aria-labelledby="contact-title" class="section">
+    <div class="section-head"><h2 id="contact-title">Contact</h2><p>Cloud Operations · SRE · DevOps</p></div>
+    <dl class="stack">
+      <div><dt>Email</dt><dd><a href="mailto:kizuhara.dev@gmail.com">kizuhara.dev@gmail.com</a></dd></div>
+      <div><dt>Telegram</dt><dd><a href="https://t.me/rootkiz">@rootkiz</a></dd></div>
+    </dl>
+  </section>
 </main>
 <dialog id="command-menu" aria-labelledby="command-title">
   <h2 id="command-title">Jump to</h2>
@@ -218,77 +174,5 @@ tracepoint:syscalls:sys_enter_openat
   <form method="dialog"><button type="submit">Close</button></form>
 </dialog>
 <footer class="wrap footer"><span>KIZU · Kristian Kogotkov</span><a href="#main">Back to top</a></footer>
-<script>
-
-const demo = document.getElementById('demo');
-const replicaCount = document.getElementById('replica-count');
-const demoEvent = document.getElementById('demo-event');
-const pending = new Set();
-demo.hidden = false;
-
-demo.querySelectorAll('[data-pod]').forEach(button => {
-  button.addEventListener('click', () => {
-    if (pending.has(button)) return;
-    const name = 'nginx-' + button.dataset.pod;
-    pending.add(button);
-    button.setAttribute('aria-disabled', 'true');
-    button.querySelector('span').textContent = 'Replacing';
-    replicaCount.textContent = (3 - pending.size) + ' / 3 ready';
-    demoEvent.textContent = name + ' deleted. Scheduling a replacement…';
-    window.setTimeout(() => {
-      pending.delete(button);
-      button.removeAttribute('aria-disabled');
-      button.querySelector('span').textContent = 'Ready';
-      replicaCount.textContent = (3 - pending.size) + ' / 3 ready';
-      demoEvent.textContent = name + ' replacement is ready.';
-    }, 1400);
-  });
-});
-
-const terminal = document.getElementById('terminal');
-const terminalInput = document.getElementById('terminal-input');
-const terminalOutput = document.getElementById('terminal-output');
-const commands = new Map([
-  ['help', 'Commands: whoami, experience, projects, stack, contact, clear'],
-  ['whoami', 'Kristian Kogotkov · Cloud Operations Engineer'],
-  ['experience', 'T1 Cloud · Mar 2024 to Oct 2025\nJunior Support → Technical Support → Senior Shift Engineer'],
-  ['projects', 'WSL2 kernel tracing, Ceph storage, K3s networking, Patroni HA (in progress), FastAPI deployment'],
-  ['stack', 'Production: OpenStack, Ceph, VMware, Linux, Grafana, Zabbix, Bash and Python'],
-  ['contact', 'Email: kizuhara.dev@gmail.com\nTelegram: @rootkiz'],
-  ['clear', '']
-]);
-terminal.hidden = false;
-
-function runPortfolioCommand(input) {
-  const key = input.trim().toLowerCase();
-  if (!key) return;
-  const output = commands.get(key) ?? 'Unknown command. Type help for available commands.';
-  terminalOutput.textContent = key === 'clear' ? '' : '$ ' + key + '\n' + output;
-  terminalInput.value = '';
-}
-
-document.getElementById('terminal-form').addEventListener('submit', event => {
-  event.preventDefault();
-  runPortfolioCommand(terminalInput.value);
-});
-terminal.querySelectorAll('[data-command]').forEach(button => {
-  button.addEventListener('click', () => runPortfolioCommand(button.dataset.command));
-});
-
-const commandMenu = document.getElementById('command-menu');
-const openCommand = document.getElementById('open-command');
-openCommand.hidden = false;
-openCommand.addEventListener('click', () => commandMenu.showModal());
-document.addEventListener('keydown', event => {
-  if ((event.ctrlKey || event.metaKey) && event.key.toLowerCase() === 'k') {
-    event.preventDefault();
-    if (commandMenu.open) commandMenu.close();
-    else commandMenu.showModal();
-  }
-});
-commandMenu.querySelectorAll('a').forEach(link => {
-  link.addEventListener('click', () => commandMenu.close());
-});
-</script>
 </body>
 </html>
