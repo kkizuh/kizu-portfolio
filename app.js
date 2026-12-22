@@ -6,52 +6,54 @@ let phase = "healthy";
 // Only predefined commands run. User input is always inserted as text.
 const commands = new Map([
   ["help", () => [...commands.keys()].join("  ·  ")],
-  ["whoami", () => "Kristian Kogotkov / Site Reliability Engineer"],
+  ["whoami", () => "Kristian Kogotkov / Cloud Operations Engineer"],
   [
     "about",
     () =>
-      "Senior Shift Engineer at T1 Cloud. I investigate compute, network and storage incidents and automate routine checks.",
+      "Cloud Operations Engineer at T1 Cloud. I investigate compute, network and storage incidents and automate routine checks.",
   ],
   [
     "experience",
     () =>
-      "T1 Cloud\nDec 2026 – present   Senior Shift Engineer\nApr – Oct 2025       Senior Shift Engineer\nSep 2024 – Apr 2025  Technical Support Engineer\nMar – Aug 2024       Junior Technical Support Engineer",
+      "T1 Cloud\nDec 2026 – present   Cloud Operations Engineer\nApr – Oct 2025       Senior Shift Engineer\nSep 2024 – Apr 2025  Technical Support Engineer\nMar – Aug 2024       Junior Technical Support Engineer",
   ],
   [
     "skills",
     () =>
-      "OpenStack · Linux · Ceph · VMware · Python · Bash · Grafana · Zabbix · GitLab CI\nLabs: K3s · Ansible · perf · bpftrace",
+      "OpenStack · Linux · Ceph · VMware · Python · Bash · Grafana · Zabbix\nLabs: K3s · Ansible · perf · bpftrace\nLearning: GitLab CI · Terraform · Prometheus",
   ],
   [
     "incidents",
     () =>
       "01  VM reachability and fault isolation\n02  OpenStack resource lookup automation\n03  VPN routing and NAT\nRun outage to simulate a failure.",
   ],
+  ["runbook", () => "VM unreachable: check instance state and console logs; inspect port status and network reachability; compare volume state. Escalate with timestamps and observed symptoms."],
   ["contact", () => email + "  ·  t.me/rootkiz"],
   ["sudo hire-me", () => "Access granted. Send the role and team details to " + email],
   [
     "kubectl get nodes",
     () =>
-      "NAME           STATUS     ROLE\n" +
+      "[SIM] Nodes (independent of service endpoints)\nNAME           STATUS     ROLE\n" +
       ["control-01", "worker-01", "worker-02"]
         .map(
           (node, i) =>
             node.padEnd(15) +
-            (phase === "healthy" ? "Ready      " : "NotReady   ") +
+            "Ready      " +
             (i ? "worker" : "control-plane"),
         )
         .join("\n"),
   ],
+  ["kubectl get pods", () => "[SIM] " + (phase === "healthy" ? "3/3 ready" : "0/3 ready; no service endpoints")],
   [
     "uptime",
     () =>
-      phase === "healthy" ? "up 365 days, 04:22   ·   availability 99.999%" : "Demo cluster unavailable",
+      phase === "healthy" ? "[SIM] 3/3 endpoints ready" : "Demo cluster unavailable",
   ],
   [
     "outage",
     () => {
       simulate();
-      return "See Live Metrics for recovery status.";
+      return "See Reliability sandbox for recovery status.";
     },
   ],
   [
@@ -76,7 +78,7 @@ function run(raw) {
   const result = commands.has(key) ? commands.get(key)() : "Unknown command. Try help.";
   if (result) write(result);
 }
-["whoami", "kubectl get nodes", "uptime"].forEach(run);
+["whoami", "kubectl get pods", "uptime"].forEach(run);
 $("shell").onsubmit = (event) => {
   event.preventDefault();
   run($("cmd").value);
@@ -92,7 +94,8 @@ function expand(active) {
   $("terminal").classList.toggle("expanded", active);
   $("expand").setAttribute("aria-pressed", active);
   $("expand").setAttribute("aria-label", active ? "Collapse terminal" : "Expand terminal");
-  $("cmd").focus({ preventScroll: true });
+  if (active) $("cmd").focus({ preventScroll: true });
+  else $("expand").focus({ preventScroll: true });
 }
 $("expand").onclick = () => expand(!$("terminal").classList.contains("expanded"));
 function menu(open) {
@@ -103,7 +106,7 @@ $("menu").onclick = () => menu(!$("nav").classList.contains("open"));
 $("nav").onclick = () => menu(false);
 document.addEventListener("keydown", (event) => {
   if (event.key === "Escape") {
-    menu(false);
+    if ($("nav").classList.contains("open")) { menu(false); $("menu").focus(); }
     if ($("terminal").classList.contains("expanded")) expand(false);
   }
 });
@@ -115,7 +118,7 @@ const metrics = [
     "Latency · p95",
     "42",
     "ms",
-    "−68%",
+    "SIM",
     "#00ff94",
     [
       84, 81, 86, 74, 78, 68, 71, 68, 60, 67, 61, 58, 56, 66, 49, 47, 51, 46, 38, 44, 41, 33, 38, 31, 34, 25,
@@ -123,10 +126,10 @@ const metrics = [
     ],
   ],
   [
-    "MTTR",
-    "3.2",
-    "min",
-    "−54%",
+    "Latency · mean",
+    "18.4",
+    "ms",
+    "SIM",
     "#62bbff",
     [
       89, 83, 86, 72, 72, 72, 63, 69, 67, 75, 60, 61, 49, 51, 50, 53, 40, 45, 43, 38, 32, 36, 37, 29, 30, 33,
@@ -134,10 +137,10 @@ const metrics = [
     ],
   ],
   [
-    "Incidents prevented",
-    "17",
-    "",
-    "+5",
+    "Successful requests",
+    "240",
+    "req/s",
+    "SIM",
     "#b69aff",
     [
       10, 10, 14, 19, 19, 21, 24, 24, 29, 30, 34, 39, 39, 45, 46, 46, 53, 57, 60, 60, 64, 69, 71, 78, 78, 82,
@@ -145,10 +148,10 @@ const metrics = [
     ],
   ],
   [
-    "FinOps savings",
-    "$2,840",
-    "",
-    "+24%",
+    "CPU usage",
+    "38",
+    "%",
+    "SIM",
     "#ffb800",
     [
       11, 21, 19, 26, 32, 26, 31, 35, 34, 44, 49, 42, 47, 55, 50, 58, 59, 64, 60, 67, 75, 70, 78, 75, 81, 88,
@@ -181,7 +184,7 @@ const charts = metrics.map(([label, value, unit, delta, color, points], i) => {
     const index = Number(cursor.value);
     const age = Math.round(24 * (1 - index / Number(cursor.max)));
     const sample = (Number(value.replace(/[^0-9.]/g, "")) * points[index]) / points.at(-1);
-    const formatted = (i === 3 ? "$" : "") + sample.toFixed(i === 1 ? 1 : 0) + " " + unit;
+    const formatted = sample.toFixed(i === 1 ? 1 : 0) + " " + unit;
     tip.textContent = (age ? age + "h ago" : "Now") + " · " + formatted;
     cursor.setAttribute("aria-valuetext", tip.textContent);
     panel.style.setProperty("--pos", (100 * index) / Number(cursor.max) + "%");
@@ -195,10 +198,10 @@ const charts = metrics.map(([label, value, unit, delta, color, points], i) => {
   inspect();
   return (failed) => {
     cursor.disabled = failed;
-    const samples = failed ? [...points.slice(0, -6), 5, 0, 0, 0, 0, 0] : points;
+    const samples = failed ? points.slice(0, -6) : points;
     const path = samples.map((v, j) => (j ? "L" : "M") + j * 10 + " " + (96 - v)).join(" ");
     line.setAttribute("d", path);
-    area.setAttribute("d", path + " L270 100 H0 Z");
+    area.setAttribute("d", path + " L" + (samples.length - 1) * 10 + " 100 H0 Z");
     panel.querySelector("strong").textContent = failed ? "—" : value;
     panel.querySelector("em").textContent = failed ? "NO DATA" : delta;
   };
@@ -217,9 +220,9 @@ function simulate() {
     $("health").textContent = {
       down: "SERVICE UNAVAILABLE",
       healing: "AUTO-HEALING",
-      healthy: "ALL SYSTEMS OPERATIONAL",
+      healthy: "DEMO CLUSTER HEALTHY",
     }[phase];
-    $("uptime").textContent = failed ? "0/3 READY" : "UPTIME 99.999%";
+    $("uptime").textContent = failed ? "0/3 READY" : "3/3 READY";
     $("report").textContent = message;
     write(message, "event");
     charts.forEach((draw) => draw(failed));

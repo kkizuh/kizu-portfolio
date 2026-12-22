@@ -8,8 +8,12 @@ From the repository root run `python3 -m http.server 8000 --bind 127.0.0.1` and 
 
 ## Interaction design
 
-- HR is the default view. The current position, CV and contacts are immediately accessible.
+- HR is the default view. The current position, CV and contacts are immediately accessible. Real production cases and lab projects come before the interactive sandbox.
 - SRE Mode measures animation frames, the browser's first contentful paint and a same-origin GET of status.json. This tests static file delivery only. Switching back stops the frame loop.
 - The terminal accepts a whitelist of local commands. Type help to see them. No shell is connected.
-- The dashboard uses synthetic data. Hover, touch or use arrow keys to inspect samples. Simulate Outage shows three seconds without endpoints and a one-second recovery. The independent replica lab lets visitors remove individual pods.
+- The sandbox uses synthetic data, not production metrics. Missing samples remain a gap rather than a zero-valued tail. Hover, touch or use arrow keys to inspect samples. Simulate Outage shows three seconds without endpoints and a one-second recovery. The independent replica lab lets visitors remove individual pods.
 - Update the employment timeline, PDF and terminal text together. Keep CNAME and .nojekyll intact when deploying. Fontsource variable fonts are bundled with their licenses under fonts/.
+
+## Checks
+
+Run `python3 scripts/check_site.py` from the repository root (Python 3 and Node.js). It validates static references, IDs, anchors, JSON and JS syntax. The read-only GitHub Actions workflow runs the same checks on pushes and pull requests; it does not deploy.

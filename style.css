@@ -439,19 +439,10 @@ b {
   border-color: var(--accent);
 }
 .console.expanded {
-  position: fixed;
-  inset: 8% 6%;
-  z-index: 8;
-  display: flex;
-  flex-direction: column;
-  box-shadow: 0 0 0 100vmax #05080ee8;
+  grid-column: 1 / -1;
 }
 .expanded #screen {
-  flex: 1;
-}
-.hero-bg:has(.expanded) {
-  isolation: auto;
-  z-index: 7;
+  height: clamp(360px, 60vh, 640px);
 }
 .section,
 footer {
@@ -1012,4 +1003,47 @@ use[href="#rack"]:hover {
   #graphs input {
     height: 55px;
   }
+}
+
+/* Portfolio evidence comes first; demo visuals are deliberately subordinate. */
+:root {
+  --bg: #0c1118;
+  --panel: #151d28;
+  --line: #303e50;
+  --accent: #70e7ba;
+  --muted: #b0bdce;
+}
+.hero { padding-block: clamp(44px, 5vw, 72px); }
+.hero-bg { background: radial-gradient(ellipse at 74% 44%, #70e7ba0b, transparent 60%); }
+.proof-strip {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  align-items: stretch;
+  gap: 12px;
+  padding-top: 24px;
+}
+.proof-strip a {
+  display: grid;
+  gap: 4px;
+  align-content: center;
+  border: 1px solid var(--line);
+  padding: 18px;
+  background: var(--panel);
+  border-radius: 10px;
+}
+.proof-strip strong { color: var(--ink); font-size: 15px; }
+.proof-strip span { color: var(--muted); font-size: 13px; }
+.proof-strip a:hover { border-color: var(--accent); }
+.matrix .tier { color: var(--muted); font: 10px var(--mono); margin: 0 0 9px; letter-spacing: .03em; }
+#metrics > p:first-of-type { max-width: 75ch; }
+#graphs article { min-width: 0; }
+@media (max-width: 650px) {
+  .proof-strip { grid-template-columns: 1fr; gap: 8px; padding-top: 16px; }
+  .proof-strip a { padding: 14px; }
+  .hero { padding-block: 36px; }
+  .health { flex-wrap: wrap; }
+  .shortcuts button { min-height: 36px; }
+}
+@media (max-width: 920px) {
+  #menu { order: 2; }
 }
