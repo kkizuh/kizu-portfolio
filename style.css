@@ -12,12 +12,12 @@
 }
 :root {
   color-scheme: dark;
-  --bg: #10131b;
-  --panel: #1a2030;
-  --line: #384359;
-  --ink: #f0f3fb;
-  --muted: #b5c1d5;
-  --accent: #8eb6ff;
+  --bg: #100f15;
+  --panel: #1c1922;
+  --line: #433640;
+  --ink: #f5eff3;
+  --muted: #c3b4be;
+  --accent: #ff5269;
   --amber: #efbd78;
   --mono: JetBrains, monospace;
   font:
@@ -122,8 +122,8 @@ button:hover,
 .btn:hover,
 article:hover,
 details:hover {
-  border-color: #8eb6ff70;
-  box-shadow: 0 0 24px #8eb6ff0a;
+  border-color: #ff526970;
+  box-shadow: 0 0 24px #ff52690a;
 }
 button svg,
 .btn svg,
@@ -164,7 +164,7 @@ main {
 header {
   position: sticky;
   top: 0;
-  background: #10131bf5;
+  background: #100f15f5;
   border-bottom: 1px solid var(--line);
   z-index: 5;
   backdrop-filter: blur(16px);
@@ -187,11 +187,11 @@ header {
 nav {
   gap: clamp(16px, 2.4vw, 36px);
   font-size: 14px;
-  color: #c3ccda;
+  color: #d3c7d0;
 }
 .modes {
   gap: 2px;
-  background: #10141e;
+  background: #17131d;
   border: 1px solid var(--line);
   border-radius: 9px;
   padding: 4px;
@@ -205,13 +205,13 @@ nav {
 }
 .modes [aria-pressed="true"] {
   color: var(--accent);
-  background: #8eb6ff15;
+  background: #ff526915;
 }
 #menu {
   display: none;
 }
 #debug {
-  background: #1a2339;
+  background: #26151e;
   color: var(--accent);
 }
 .diagnostics {
@@ -224,7 +224,7 @@ nav {
   position: relative;
   isolation: isolate;
   border-bottom: 1px solid var(--line);
-  background: radial-gradient(ellipse at 74% 44%, #8eb6ff11, transparent 58%);
+  background: radial-gradient(ellipse at 74% 44%, #ff526911, transparent 58%);
 }
 .hero-bg:before {
   content: "";
@@ -232,7 +232,7 @@ nav {
   inset: 0;
   z-index: -1;
   background:
-    linear-gradient(90deg, #859eb511 1px, transparent 1px), linear-gradient(#859eb511 1px, transparent 1px);
+    linear-gradient(90deg, #f1708b10 1px, transparent 1px), linear-gradient(#f1708b10 1px, transparent 1px);
   background-size: 45px 45px;
   mask-image: linear-gradient(100deg, transparent, #000);
 }
@@ -267,7 +267,7 @@ nav {
   }
 }
 #uptime {
-  border-left: 1px solid #495161;
+  border-left: 1px solid #55454d;
   padding-left: 10px;
 }
 .health small {
@@ -333,16 +333,16 @@ b {
 }
 .primary,
 .primary:hover {
-  color: #101827;
+  color: #150f16;
   background: var(--accent);
 }
 .primary:hover {
-  box-shadow: 0 0 28px #8eb6ff38;
+  box-shadow: 0 0 28px #ff526938;
 }
 .console,
 .terminal {
-  border: 1px solid #354050;
-  background: #090d13;
+  border: 1px solid #40343f;
+  background: #110e15;
   border-radius: 14px;
   overflow: hidden;
   font-size: 14px;
@@ -350,8 +350,8 @@ b {
 }
 .titlebar,
 .terminal-head {
-  background: #171d28;
-  color: #bac4d5;
+  background: #211b25;
+  color: #cabcc7;
   padding: 11px 18px;
   font: 13px var(--mono);
   border-bottom: 1px solid var(--line);
@@ -383,10 +383,10 @@ b {
   white-space: pre-wrap;
   overflow-wrap: anywhere;
   line-height: 1.55;
-  color: #b1c0d0;
+  color: #c6b7c1;
 }
 #log .prompt {
-  color: #f5f8ff;
+  color: #faf3f6;
   margin-top: 12px;
 }
 #log .prompt:first-child {
@@ -413,7 +413,7 @@ b {
   outline: 0;
 }
 #cmd::placeholder {
-  color: #8290a6;
+  color: #a794a1;
 }
 #shell:focus-within {
   box-shadow: 0 1px var(--accent);
@@ -422,7 +422,7 @@ b {
   border-top: 1px solid var(--line);
   padding: 14px 20px;
   gap: 8px;
-  background: #0f141e;
+  background: #16111b;
 }
 .shortcuts button,
 .tags span {
@@ -430,9 +430,9 @@ b {
   font-weight: 450;
   border-radius: 5px;
   padding: 4px 9px;
-  color: #c2cede;
-  background: #171e2a;
-  border: 1px solid #2e3746;
+  color: #d2c5ce;
+  background: #221b27;
+  border: 1px solid #44353f;
 }
 .shortcuts button:hover {
   color: var(--accent);
@@ -518,7 +518,7 @@ details {
 }
 #graphs h3 {
   font-size: 14px;
-  color: #b6c1d3;
+  color: #c3b5be;
   font-weight: 500;
 }
 .value {
@@ -535,7 +535,7 @@ details {
 em {
   font-style: normal;
   color: var(--accent);
-  background: #8eb6ff10;
+  background: #ff526910;
   padding: 3px 7px;
   border-radius: 5px;
   margin-left: auto;
@@ -601,7 +601,7 @@ dt small {
   border-style: dashed;
   background: none;
   color: var(--muted);
-  border-color: #536175;
+  border-color: #66535e;
 }
 small,
 .tested,
@@ -666,14 +666,14 @@ footer .actions {
   left: 50%;
   transform: translateX(-50%);
   background: var(--accent);
-  color: #101827;
+  color: #150f16;
   padding: 10px 16px;
   border-radius: 8px;
   z-index: 10;
 }
 #demo {
   position: relative;
-  background: radial-gradient(#353941 0.9px, transparent 1px) center/16px 16px;
+  background: radial-gradient(#423842 0.9px, transparent 1px) center/16px 16px;
 }
 .readout {
   justify-content: space-between;
@@ -757,7 +757,7 @@ use[href="#rack"]:hover {
   display: none;
 }
 .route.offline path {
-  stroke: #808794;
+  stroke: #8c7c87;
   stroke-dasharray: 6 6;
 }
 .readout {
@@ -1004,14 +1004,14 @@ use[href="#rack"]:hover {
 
 /* Portfolio evidence comes first; demo visuals are deliberately subordinate. */
 :root {
-  --bg: #10131b;
-  --panel: #1a2030;
-  --line: #384359;
-  --accent: #8eb6ff;
-  --muted: #b5c1d5;
+  --bg: #100f15;
+  --panel: #1c1922;
+  --line: #433640;
+  --accent: #ff5269;
+  --muted: #c3b4be;
 }
 .hero { padding-block: clamp(44px, 5vw, 72px); }
-.hero-bg { background: radial-gradient(ellipse at 74% 44%, #8eb6ff0b, transparent 60%); }
+.hero-bg { background: radial-gradient(ellipse at 74% 44%, #ff52690b, transparent 60%); }
 .proof-strip {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
@@ -1045,23 +1045,23 @@ use[href="#rack"]:hover {
   #menu { order: 2; }
 }
 
-/* Graphite / cobalt theme; amber is reserved for workflow and recovery cues. */
+/* Obsidian / crimson theme; amber for recovery, green for healthy states. */
 :root {
-  --bg: #10131b;
-  --panel: #1a2030;
-  --line: #384359;
-  --ink: #f0f3fb;
-  --muted: #b5c1d5;
-  --accent: #8eb6ff;
+  --bg: #100f15;
+  --panel: #1c1922;
+  --line: #433640;
+  --ink: #f5eff3;
+  --muted: #c3b4be;
+  --accent: #ff5269;
   --amber: #efbd78;
   --success: #75d8ae;
-  --danger: #ff7189;
+  --danger: #ff91a1;
   font: 16px/1.65 Inter, sans-serif;
 }
-header { background: #10131bf5; }
+header { background: #100f15f5; }
 .brand { font-size: 22px; }
 .hero-bg {
-  background: linear-gradient(128deg, #222b42 0%, var(--bg) 67%);
+  background: radial-gradient(ellipse at 16% 18%, #3b1424 0%, transparent 58%), linear-gradient(128deg, #1d1420 0%, var(--bg) 75%);
 }
 .hero-bg:before { opacity: .35; background-size: 56px 56px; }
 .hero {
@@ -1090,9 +1090,9 @@ h2 { font-size: clamp(24px, 3.2vw, 36px); line-height: 1.19; }
 .lead { max-width: 58ch; }
 .btn { border-radius: 6px; }
 .hero-case {
-  border: 1px solid var(--line); background: #1a2030; border-radius: 12px;
+  border: 1px solid var(--line); background: #1c1922; border-radius: 12px;
   padding: clamp(21px, 3.2vw, 38px);
-  box-shadow: 0 18px 65px #080f1850;
+  box-shadow: 0 18px 65px #09060b60;
 }
 .hero-case .case-top .eyebrow { color: var(--amber); }
 .case-top, .case-foot { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 8px; }
@@ -1100,7 +1100,7 @@ h2 { font-size: clamp(24px, 3.2vw, 36px); line-height: 1.19; }
 .hero-case h2 { font-size: clamp(24px, 2.8vw, 34px); margin-top: 21px; max-width: 20ch; }
 .hero-case > p { font-size: 14px; margin-top: 10px; }
 .flow { margin-top: 23px; display: grid; }
-.flow-node { display: flex; gap: 13px; align-items: center; padding: 12px 14px; border: 1px solid var(--line); border-radius: 6px; background: #151b28; min-width: 0; }
+.flow-node { display: flex; gap: 13px; align-items: center; padding: 12px 14px; border: 1px solid var(--line); border-radius: 6px; background: #16131c; min-width: 0; }
 .flow-node div { flex: 1; min-width: 0; }
 .flow-node b { color: var(--ink); font-size: 14px; }
 .flow-node small { display: block; color: var(--muted); font: 11px/1.4 Inter, sans-serif; }
@@ -1140,3 +1140,13 @@ h2 { font-size: clamp(24px, 3.2vw, 36px); line-height: 1.19; }
   .flow-line { margin-left: 22px; }
   .section { padding-block: 42px; }
 }
+
+/* Red is an accent, not a background wash; the glow is reserved for the brand and primary action. */
+.brand svg, .eyebrow .dot { filter: drop-shadow(0 0 5px #ff526940); }
+.hero h1 span { color: var(--accent); text-shadow: 0 0 18px #ff526959; }
+.hero .btn.primary { box-shadow: 0 0 20px #ff526924; }
+.hero .btn.primary:hover { box-shadow: 0 0 28px #ff52694a; }
+.hero-case { background: linear-gradient(160deg, #251a24, var(--panel) 64%); }
+.hero-case .case-top .eyebrow { color: var(--accent); }
+.flow-n { color: var(--accent); }
+.flow-line { background: var(--accent); }

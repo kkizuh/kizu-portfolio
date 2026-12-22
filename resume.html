@@ -6,9 +6,9 @@
 <meta name="description" content="Kristian Kogotkov's cloud operations resume: OpenStack, Ceph, Linux, incident response and automation.">
 <title>Kristian Kogotkov | Cloud Operations Resume</title>
 <style>
-:root{color-scheme:light;--text:#142537;--link:#075748;--secondary:#445263}
+:root{color-scheme:light;--text:#211b21;--link:#9b223b;--secondary:#635a62}
 *{box-sizing:border-box}
-body{margin:0;background:#f0f3f5;color:var(--text);font:16px/1.45 Arial,"Liberation Sans",sans-serif}
+body{margin:0;background:#f5f1f2;color:var(--text);font:16px/1.45 Arial,"Liberation Sans",sans-serif}
 main{width:min(100%,52rem);margin:2rem auto;padding:2.5rem 3rem;background:#fff}
 nav{display:flex;flex-wrap:wrap;justify-content:space-between;margin-bottom:1.75rem;font-size:.92em}
 h1,h2,h3,p,ul{margin:0} header{margin-bottom:1em}
@@ -18,45 +18,48 @@ a{color:var(--link);text-underline-offset:.16em}
 a:focus-visible{outline:2px solid currentColor;outline-offset:3px}
 .contact{display:flex;flex-wrap:wrap;gap:.12em .85em;font-size:.94em;margin:.48em 0 .72em}
 section+section{margin-top:1.05em}
-h2{font-size:1.15em;line-height:1.3;border-bottom:1px solid #9db6b2;padding-bottom:.17em;margin-bottom:.48em;color:#075748}
+h2{font-size:1.15em;line-height:1.3;border-bottom:1px solid #e1b8c2;padding-bottom:.17em;margin-bottom:.48em;color:var(--link)}
 h3{font-size:1em;line-height:1.35}
 .job+.job{margin-top:.59em}
 .dates{font-weight:400;color:var(--secondary)}
 ul{padding-left:1.22em} li{padding-left:.06em;margin-top:.15em}
 .skill-line+.skill-line,.edu+.edu{margin-top:.28em}
 @media(max-width:640px){body{background:#fff}main{margin:0;padding:1.2rem}h1{font-size:1.85em}.dates{display:block}.contact{row-gap:.3em}}
-@page{size:A4;margin:13mm 16mm}
+@page{size:A4;margin:13mm 15mm}
 @media print{body{font-size:10.45pt;line-height:1.32;background:#fff}main{margin:0;width:100%;padding:0}nav{display:none}.dates{display:inline}a{text-decoration:none}h1{font-size:25pt}.role{font-size:13.9pt}
   h2{break-after:avoid}.job,li,.edu{break-inside:avoid}
 }
 </style>
 </head>
 <body><main>
-<nav aria-label="Resume actions"><a href="./">Back to portfolio</a><a href="Kristian-Kogotkov.pdf" download>Download resume (PDF)</a></nav>
+<nav aria-label="Resume actions"><a href="./">Back to portfolio</a><a href="Kristian-Kogotkov.pdf?v=7" download>Download resume (PDF)</a></nav>
 <header>
 <h1>Kristian Kogotkov</h1>
 <p class="role">Cloud Operations Engineer</p>
 <p class="contact"><span>Moscow</span><a href="mailto:kizuhara.dev@gmail.com">kizuhara.dev@gmail.com</a><a href="https://kizuhara.dev/">kizuhara.dev</a><a href="https://github.com/kkizuh">github.com/kkizuh</a><a href="https://www.linkedin.com/in/kizu">LinkedIn</a><a href="https://t.me/rootkiz">Telegram</a></p>
-<p>Cloud operations engineer working with OpenStack, Ceph and Linux at T1 Cloud. Built tools that shift engineers used to find virtual machines and check resources during maintenance. Looking for SRE and DevOps roles focused on infrastructure automation.</p>
+<p>Support compute, storage and networking in 24/7 cloud operations at T1 Cloud. Hands-on with OpenStack, Ceph and Linux, including Bash and Python tools used by shift engineers. Target: SRE or DevOps roles focused on infrastructure automation.</p>
 </header>
 <section aria-labelledby="experience"><h2 id="experience">Experience</h2>
 <div class="job"><h3>Cloud Operations Engineer (Engineer, Category II) | T1 Cloud <span class="dates">· Dec 2026 – present</span></h3>
-<ul><li>Triage alerts and customer reports on a 24/7 shift team. Compare OpenStack instance, volume and port state with event history to distinguish compute, storage and network faults.</li>
-<li>Escalate incidents with the affected resources, relevant logs and checks already performed so the next engineer can continue the investigation.</li></ul></div>
+<ul><li>Triage alerts and customer reports in 24/7 cloud operations. Check OpenStack instance events, volume state and network ports to narrow down the source of a VM outage.</li>
+<li>Hand off incidents with the affected resources, relevant log entries and checks already completed.</li></ul></div>
 <div class="job"><h3>Senior Shift Engineer | T1 Cloud <span class="dates">· Apr 2025 – Oct 2025</span></h3>
 <ul><li>Built a VM lookup utility and scripted resource checks using Bash, Python and OpenStack tooling. The shift team used both workflows daily.</li>
-<li>Investigated compute, storage and connectivity incidents. Configured VPN routes and NAT rules; guided first-line engineers through triage and escalation.</li></ul></div>
+<li>Managed S3 buckets and users in Ceph. Troubleshot connectivity across VPN routes and NAT rules; mentored first-line engineers during incident triage.</li></ul></div>
 <div class="job"><h3>Technical Support Engineer | T1 Cloud <span class="dates">· Sep 2024 – Apr 2025</span></h3>
 <ul><li>Monitored OpenStack, Ceph and VMware services with Zabbix and Grafana. Correlated alerts with customer reports and service logs before escalation.</li></ul></div>
 <div class="job"><h3>Junior Technical Support Engineer | T1 Cloud <span class="dates">· Mar 2024 – Aug 2024</span></h3>
 <ul><li>Checked VM, volume and network health, handled routine OpenStack and Ceph operations, and automated recurring checks with Bash.</li></ul></div>
 </section>
 <section aria-labelledby="skills"><h2 id="skills">Technical skills</h2>
-<p class="skill-line"><strong>Production:</strong> Linux, OpenStack, Ceph, S3, VMware, Bash, Python, Zabbix, Grafana, VPN routing and NAT.</p>
-<p class="skill-line"><strong>Labs:</strong> Kubernetes (K3s), ClusterIP, service discovery, Linux kernel tracing, perf and bpftrace.</p>
+<p class="skill-line"><strong>Cloud and systems:</strong> Linux, OpenStack CLI and API, VMware, Ceph object storage (S3).</p>
+<p class="skill-line"><strong>Automation:</strong> Python, Bash, Git; resource discovery and repeatable operational checks.</p>
+<p class="skill-line"><strong>Reliability and networking:</strong> Incident response, log analysis, Zabbix, Grafana, VPN routing and NAT.</p>
+<p class="skill-line"><strong>Lab experience:</strong> Kubernetes (K3s), ClusterIP and DNS, Ceph RBD, Docker Compose, perf and bpftrace.</p>
+<p class="skill-line"><strong>In progress:</strong> PostgreSQL HA with Patroni, Ansible and Vagrant.</p>
 </section>
 <section aria-labelledby="labs"><h2 id="labs">Selected labs</h2>
-<ul><li><strong>Linux observability:</strong> Built and booted a WSL2 kernel with BPF and BTF support. Verified CPU profiling with perf and traced openat system calls with bpftrace.</li>
+<ul><li><strong>Linux observability:</strong> Built and booted a WSL2 kernel with BPF and BTF support. Profiled CPU activity with perf and traced openat calls with bpftrace. <a href="https://github.com/kkizuh/kizu/blob/0bfa56d605cb7d127eef56f75fd22d0e3392ce4c/01-linux/logs-and-diagnosis.md#L187-L215">Related: Linux triage notes (RU)</a>.</li>
 <li><strong>Ceph storage:</strong> Built a three-node home cluster with separate client and cluster networks to test monitor quorum, node failures, S3 and block storage.</li>
 <li><strong>Kubernetes networking:</strong> Ran three Nginx replicas behind a ClusterIP Service on K3s and verified service-name resolution from a BusyBox pod.</li></ul>
 </section>
