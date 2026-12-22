@@ -20,7 +20,7 @@ const commands = new Map([
   [
     "skills",
     () =>
-      "OpenStack · Linux · Ceph · VMware · Python · Bash · Grafana · Zabbix\nLabs: K3s · Ansible · perf · bpftrace\nLearning: GitLab CI · Terraform · Prometheus",
+      "OpenStack · Linux · Ceph · VMware · Python · Bash · Grafana · Zabbix\nHands-on: Kubernetes/K3s · kubectl · Services/DNS · GitLab CI/CD fundamentals (pipelines, stages, jobs, runners; pipeline execution) · perf · bpftrace\nIn progress: Patroni · Ansible · Terraform · Prometheus",
   ],
   [
     "incidents",

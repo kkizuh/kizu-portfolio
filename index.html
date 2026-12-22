@@ -13,12 +13,12 @@
     <meta property="og:title" content="Kristian Kogotkov | Cloud Operations &amp; SRE" />
     <meta property="og:description" content="Cloud operations, incident response, infrastructure automation and hands-on Linux, Ceph and Kubernetes projects." />
     <meta property="og:url" content="https://kizuhara.dev/" />
-    <link rel="icon" type="image/svg+xml" href="icon.svg?v=7" />
+    <link rel="icon" type="image/svg+xml" href="icon.svg?v=8" />
     <link rel="preload" href="fonts/jetbrains-mono.woff2" as="font" type="font/woff2" crossorigin />
-    <link rel="stylesheet" href="style.css?v=7" />
-    <link rel="stylesheet" href="failover.css?v=7" />
-    <script defer src="app.js?v=7"></script>
-    <script defer src="failover.js?v=7"></script>
+    <link rel="stylesheet" href="style.css?v=8" />
+    <link rel="stylesheet" href="failover.css?v=8" />
+    <script defer src="app.js?v=8"></script>
+    <script defer src="failover.js?v=8"></script>
   </head>
   <body>
     <a class="skip" href="#main">Skip to content</a>
@@ -54,13 +54,13 @@
             <h1>Kristian<br class="name-break" /> Kogotkov<span>.</span></h1>
             <p class="role">Cloud Operations Engineer</p>
             <p class="lead">
-              I investigate compute, network and storage incidents in 24/7 cloud operations, and automate routine checks with Bash and Python. Building toward <strong>SRE and DevOps</strong> through Linux, Kubernetes and infrastructure automation.
+              I bring production cloud operations experience to <strong>SRE and DevOps</strong>: OpenStack, Ceph, Linux, monitoring and automation with Bash and Python. Hands-on Kubernetes fundamentals and GitLab CI/CD pipeline experience.
             </p>
             <div class="actions">
-              <a class="btn primary" href="Kristian-Kogotkov.pdf?v=7" download
+              <a class="btn primary" href="Kristian-Kogotkov.pdf?v=8" download
                 ><svg viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 15v5h16v-5" /></svg>Download CV</a
               >
-              <a class="btn" href="resume.html?v=7">View résumé</a>
+              <a class="btn" href="resume.html?v=8">View résumé</a>
               <a class="btn" href="#incidents">Explore my work ↗</a>
 
             </div>
@@ -83,7 +83,7 @@
       <div class="wrap">
         <nav class="proof-strip" aria-label="Portfolio highlights">
           <a href="#incidents"><small>PRODUCTION</small><strong>OpenStack · Ceph</strong><span>Incident response, networking, shift automation</span></a>
-          <a href="#lab"><small>HANDS-ON</small><strong>Linux · K3s</strong><span>Kernel tracing, service networking, storage</span></a>
+          <a href="#stack"><small>HANDS-ON</small><strong>Kubernetes · GitLab CI/CD</strong><span>Workloads, service networking, pipeline execution</span></a>
           <a href="#failover"><small>INTERACTIVE DRILL</small><strong>Multi-zone failover</strong><span>Take a zone offline and observe traffic recovery</span></a>
         </nav>
         <section class="section" id="incidents">
@@ -148,8 +148,7 @@
             <div>
               <dt>Technical Support Engineer<small class="mono">Sep 2024 – Apr 2025</small></dt>
               <dd>
-                Monitored OpenStack, Ceph, VMware and cloud portal services with Zabbix and Grafana. Triaged
-                customer reports and alerts, reviewed logs and escalated incidents.
+                Used Zabbix and Grafana to monitor OpenStack, Ceph, VMware and cloud portal services. Reviewed dashboards and alerts, correlated customer reports with service logs, and escalated incidents.
               </dd>
             </div>
             <div>
@@ -246,45 +245,37 @@ tracepoint:syscalls:sys_enter_openat
         </section>
         <section class="section" id="stack">
           <div class="section-kicker">04 / TOOLING</div><h2>Technical skills</h2>
-          <p>Tools are grouped by area. Labels distinguish production, hands-on lab work and learning; dashed tags are study areas.</p>
+          <p>Production experience and hands-on practice are distinguished from tools I am currently developing.</p>
           <div class="matrix grid">
             <article>
-              <p class="tier">LAB</p><h3>Orchestration</h3>
-              <div class="tags"><span>Kubernetes / K3s</span><span>Docker Compose</span></div>
+              <p class="tier">PRODUCTION</p><h3>Cloud &amp; systems</h3>
+              <div class="tags"><span>OpenStack</span><span>Ceph S3</span><span>Linux</span><span>VMware</span></div>
+              <p>Compute, storage and network diagnostics in 24/7 cloud operations.</p>
             </article>
             <article>
-              <p class="tier">LAB / LEARNING</p><h3>Infrastructure as Code</h3>
-              <div class="tags">
-                <span>Ansible</span><span>OpenTofu</span><span>Vagrant</span
-                ><span class="study">Terraform</span>
-              </div>
+              <p class="tier">PRODUCTION</p><h3>Monitoring &amp; reliability</h3>
+              <div class="tags"><span>Zabbix</span><span>Grafana</span><span>Incident response</span><span>Log analysis</span></div>
+              <p>Review alerts and dashboards, correlate symptoms with logs and resource state, and prepare evidence for escalation.</p>
             </article>
             <article>
-              <p class="tier">PRODUCTION / LAB / LEARNING</p><h3>Observability</h3>
-              <div class="tags">
-                <span>Grafana</span><span>Zabbix</span><span>bpftrace</span
-                ><span class="study">Prometheus</span><span class="study">OpenTelemetry</span
-                ><span class="study">ELK</span>
-              </div>
+              <p class="tier">PRODUCTION</p><h3>Infrastructure automation</h3>
+              <div class="tags"><span>Python</span><span>Bash</span><span>OpenStack CLI/API</span><span>Git</span><span>VPN / NAT</span></div>
+              <p>Resource lookup utilities and repeatable operational checks used by shift engineers.</p>
             </article>
             <article>
-              <p class="tier">PRODUCTION / LEARNING</p><h3>Cloud &amp; CI/CD</h3>
-              <div class="tags">
-                <span>OpenStack</span><span class="study">GitLab CI</span><span class="study">AWS</span
-                ><span class="study">GCP</span><span class="study">Argo CD</span>
-              </div>
+              <p class="tier">HANDS-ON / FUNDAMENTALS</p><h3>Kubernetes</h3>
+              <div class="tags"><span>Kubernetes / K3s</span><span>kubectl</span><span>Deployments</span><span>Pods</span><span>Services</span><span>ClusterIP / DNS</span></div>
+              <p>Run workloads, inspect resource state, and verify service discovery in a Kubernetes lab.</p>
             </article>
             <article>
-              <p class="tier">PRODUCTION</p><h3>Systems &amp; Storage</h3>
-              <div class="tags">
-                <span>Linux</span><span>VMware</span><span>Ceph</span><span>S3</span><span>RBD</span>
-              </div>
+              <p class="tier">HANDS-ON / FUNDAMENTALS</p><h3>GitLab CI/CD</h3>
+              <div class="tags"><span>GitLab CI/CD</span><span>Pipeline stages</span><span>Jobs</span><span>Runners</span><span>Git</span></div>
+              <p>Understand pipeline structure, job execution, and the runner model. Have launched a GitLab CI pipeline hands-on.</p>
             </article>
             <article>
-              <p class="tier">PRODUCTION / LAB / LEARNING</p><h3>Languages</h3>
-              <div class="tags">
-                <span>Python</span><span>Bash</span><span>SQL</span><span class="study">Go</span>
-              </div>
+              <p class="tier">LAB / IN PROGRESS</p><h3>Platform engineering</h3>
+              <div class="tags"><span>Docker Compose</span><span>Ceph RBD</span><span>perf / bpftrace</span><span class="study">Ansible / Vagrant</span><span class="study">Patroni</span><span class="study">Terraform</span><span class="study">Prometheus</span></div>
+              <p>Develop reproducible labs, Linux observability and PostgreSQL high availability. Dashed items are in progress.</p>
             </article>
           </div>
         </section>
