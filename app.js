@@ -119,7 +119,7 @@ const metrics = [
     "42",
     "ms",
     "SIM",
-    "#00ff94",
+    "#8eb6ff",
     [
       84, 81, 86, 74, 78, 68, 71, 68, 60, 67, 61, 58, 56, 66, 49, 47, 51, 46, 38, 44, 41, 33, 38, 31, 34, 25,
       30, 26,
@@ -130,7 +130,7 @@ const metrics = [
     "18.4",
     "ms",
     "SIM",
-    "#62bbff",
+    "#75d8ae",
     [
       89, 83, 86, 72, 72, 72, 63, 69, 67, 75, 60, 61, 49, 51, 50, 53, 40, 45, 43, 38, 32, 36, 37, 29, 30, 33,
       27, 25,
@@ -141,7 +141,7 @@ const metrics = [
     "240",
     "req/s",
     "SIM",
-    "#b69aff",
+    "#b49bff",
     [
       10, 10, 14, 19, 19, 21, 24, 24, 29, 30, 34, 39, 39, 45, 46, 46, 53, 57, 60, 60, 64, 69, 71, 78, 78, 82,
       86, 90,
@@ -152,7 +152,7 @@ const metrics = [
     "38",
     "%",
     "SIM",
-    "#ffb800",
+    "#efbd78",
     [
       11, 21, 19, 26, 32, 26, 31, 35, 34, 44, 49, 42, 47, 55, 50, 58, 59, 64, 60, 67, 75, 70, 78, 75, 81, 88,
       84, 91,
@@ -293,42 +293,3 @@ $("copy").onclick = async () => {
   clearTimeout(toastTimeout);
   toastTimeout = setTimeout(() => ($("toast").textContent = ""), 2500);
 };
-
-// Independent hands-on lab for individual replica failures.
-const demo = document.getElementById("demo");
-const replicaCount = document.getElementById("replica-count");
-const demoEvent = document.getElementById("demo-event");
-const pods = demo.querySelectorAll("[data-pod]");
-demo.hidden = false;
-
-function updateCluster(message) {
-  const replacing = demo.querySelectorAll('[aria-disabled="true"]').length;
-  replicaCount.textContent = pods.length - replacing + " / " + pods.length + " ready";
-  demoEvent.textContent = replacing === pods.length ? "No ready endpoints. Service unavailable." : message;
-}
-
-pods.forEach((button) => {
-  const id = button.dataset.pod;
-  const rack = document.getElementById("rack-" + id);
-  const route = document.getElementById("route-" + id);
-  rack.addEventListener("click", () => button.click());
-  rack.addEventListener("pointerenter", () => button.classList.add("pointed"));
-  rack.addEventListener("pointerleave", () => button.classList.remove("pointed"));
-
-  function setReplacing(replacing) {
-    if (replacing) button.setAttribute("aria-disabled", "true");
-    else button.removeAttribute("aria-disabled");
-    rack.classList.toggle("offline", replacing);
-    route.classList.toggle("offline", replacing);
-    button.querySelector("span").textContent = replacing ? "Replacing" : "Ready";
-    updateCluster(
-      "nginx-" + id + (replacing ? " deleted. Scheduling a replacement…" : " replacement is ready."),
-    );
-  }
-
-  button.addEventListener("click", () => {
-    if (button.hasAttribute("aria-disabled")) return;
-    setReplacing(true);
-    window.setTimeout(() => setReplacing(false), 4000);
-  });
-});

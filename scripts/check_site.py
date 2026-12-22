@@ -68,5 +68,7 @@ except (OSError, ValueError) as exc:
 
 if errors:
     raise SystemExit("\n".join(errors))
-subprocess.run(["node", "--check", str(ROOT / "app.js")], check=True)
+for path in ROOT.glob("*.js"):
+    subprocess.run(["node", "--check", str(path)], check=True)
+subprocess.run(["node", str(ROOT / "scripts" / "test_failover.js")], check=True)
 print("PASS: local HTML/CSS references, anchors, unique IDs, status.json and JavaScript syntax")

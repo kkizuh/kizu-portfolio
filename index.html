@@ -3,7 +3,7 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <meta name="theme-color" content="#111a24" />
+    <meta name="theme-color" content="#10131b" />
     <meta
       name="description"
       content="Kristian Kogotkov — cloud operations engineer at T1 Cloud. OpenStack, Ceph, Linux, incident response and infrastructure automation. SRE and DevOps portfolio."
@@ -13,10 +13,12 @@
     <meta property="og:title" content="Kristian Kogotkov | Cloud Operations &amp; SRE" />
     <meta property="og:description" content="Cloud operations, incident response, infrastructure automation and hands-on Linux, Ceph and Kubernetes projects." />
     <meta property="og:url" content="https://kizuhara.dev/" />
-    <link rel="icon" href="icon.png" />
+    <link rel="icon" type="image/svg+xml" href="icon.svg" />
     <link rel="preload" href="fonts/jetbrains-mono.woff2" as="font" type="font/woff2" crossorigin />
-    <link rel="stylesheet" href="style.css?v=5" />
-    <script defer src="app.js?v=5"></script>
+    <link rel="stylesheet" href="style.css?v=6" />
+    <link rel="stylesheet" href="failover.css?v=6" />
+    <script defer src="app.js?v=6"></script>
+    <script defer src="failover.js?v=6"></script>
   </head>
   <body>
     <a class="skip" href="#main">Skip to content</a>
@@ -82,7 +84,7 @@
         <nav class="proof-strip" aria-label="Portfolio highlights">
           <a href="#incidents"><small>PRODUCTION</small><strong>OpenStack · Ceph</strong><span>Incident response, networking, shift automation</span></a>
           <a href="#lab"><small>HANDS-ON</small><strong>Linux · K3s</strong><span>Kernel tracing, service networking, storage</span></a>
-          <a href="#blog"><small>ENGINEERING NOTES</small><strong>Diagnostics &amp; runbooks</strong><span>How I reason about reliability and failures</span></a>
+          <a href="#failover"><small>INTERACTIVE DRILL</small><strong>Multi-zone failover</strong><span>Take a zone offline and observe traffic recovery</span></a>
         </nav>
         <section class="section" id="incidents">
           <div class="section-kicker">01 / WORK</div><h2>Selected production cases</h2>
@@ -221,10 +223,10 @@ tracepoint:syscalls:sys_enter_openat
               <h3>Kubernetes service networking</h3>
               <p>
                 Ran three Nginx replicas on K3s behind a ClusterIP service and verified service discovery from
-                a BusyBox pod. The separate replica demo below is a browser simulation, not a live cluster.
+                a BusyBox pod. The multi-zone drill below is a separate browser model, not a test of this cluster.
               </p>
               <p class="mono tags"><span>K3s</span><span>ClusterIP</span><span>CoreDNS</span></p>
-              <a class="try" href="#demo">Try replica recovery ↓</a>
+              <a class="try" href="#failover">Try the multi-zone failover drill ↓</a>
             </article>
             <article class="project">
               <svg class="lab-icon" viewBox="0 0 24 24" aria-hidden="true">
@@ -371,7 +373,7 @@ tracepoint:syscalls:sys_enter_openat
               <i></i><span id="health">DEMO CLUSTER HEALTHY</span><span id="uptime">3/3 READY</span
               ><small>SIMULATION</small>
             </div>
-          <p>Experiment with an illustrative service outage. All charts and recovery events are fictional; no T1 Cloud systems or production metrics are connected.</p>
+          <p>Experiment with an illustrative service outage. All charts and recovery events are fictional; no T1 Cloud systems or production metrics are connected. <a class="try" href="#failover">Run the multi-zone drill ↓</a></p>
           <p id="report" role="status"></p>
           <div id="graphs" class="grid"></div>
           <div class="sandbox-terminal">
@@ -409,82 +411,38 @@ tracepoint:syscalls:sys_enter_openat
           </section>
           </div>
         </section>
-        <section class="section lab-demo">
-          <div>
-            <small>INTERACTIVE LAB / K3S</small>
-            <h2>Replica recovery</h2>
-            <p>
-              Select one or more replicas to remove them from service. Watch the simulated controller restore
-              the desired count. No requests reach a real cluster.
-            </p>
+        <section id="failover" class="section fo-section" aria-labelledby="fo-title">
+          <p class="section-kicker">INTERACTIVE / FAULT TOLERANCE</p>
+          <div class="fo-intro">
+            <div><h2 id="fo-title">When one zone goes dark.</h2><p>Take an availability zone offline. How many requests fail before the router moves traffic?</p></div>
+            <span class="fo-badge">BROWSER SIMULATION</span>
           </div>
-          <aside id="demo" aria-label="K3s replica recovery simulation" hidden>
-            <div class="readout">
-              <span>K3s / Simulation</span><strong id="replica-count" role="status">3 / 3 ready</strong>
+          <p class="fo-rule">One synthetic request per simulated second, followed by a health probe in each zone. Two consecutive misses remove a zone; one successful probe restores eligibility. A healthy route stays active. No retries or real infrastructure.</p>
+          <noscript><p>JavaScript is required for the interactive model. With A active and B healthy, losing A costs two requests before the next request can reach B.</p></noscript>
+          <div id="fo-widget" hidden>
+            <div class="fo-map">
+              <div class="fo-ingress"><span class="fo-symbol" aria-hidden="true">⇢</span><div><small>INGRESS ROUTER</small><strong id="fo-route">Routing to AZ-A</strong></div><span class="fo-clock" id="fo-clock">t + 0 s</span></div>
+              <div class="fo-zones">
+                <div class="fo-zone" id="fo-A">
+                  <div class="fo-node"><strong>AZ-A</strong><span class="fo-role"></span></div>
+                  <p class="fo-detail"></p><button class="fo-fault" type="button" data-zone="A">Fail AZ-A</button>
+                </div>
+                <div class="fo-zone" id="fo-B">
+                  <div class="fo-node"><strong>AZ-B</strong><span class="fo-role"></span></div>
+                  <p class="fo-detail"></p><button class="fo-fault" type="button" data-zone="B">Fail AZ-B</button>
+                </div>
+              </div>
             </div>
-            <svg viewBox="0 0 540 360" aria-hidden="true" class="cluster">
-              <defs>
-                <pattern id="vents" width="4" height="4" patternUnits="userSpaceOnUse">
-                  <path stroke="#737478" d="M1 0v4" />
-                </pattern>
-                <linearGradient id="metal" x2="1" y2="1">
-                  <stop stop-color="#919aab" />
-                  <stop offset="1" stop-color="#343b49" />
-                </linearGradient>
-                <g id="unit" stroke="#111113" stroke-linejoin="round" stroke-width="1.5">
-                  <path fill="#222631" d="M-68 0 0 34 68 0v24L0 58l-68-34Z" />
-                  <path fill="#424956" d="M-68 0 0 34v24l-68-34Z" />
-                  <path fill="url(#metal)" d="M-68 0 0-34 68 0 0 34Z" />
-                  <path stroke="#bac2d0" stroke-width="1" fill="none" d="M-67 0 0 33 67 0" />
-                  <path transform="skewY(-26.565)" fill="url(#vents)" d="M6 39h56v14H6z" />
-                  <g transform="skewY(26.565)">
-                    <rect x="-62" y="40" width="33" height="12" rx="2" />
-                    <path stroke="#777" d="M-59 46h24" />
-                    <circle cx="-19" cy="46" r="2" fill="#aaa" stroke="none" />
-                    <circle cx="-10" cy="46" r="2.6" fill="currentColor" stroke="none" />
-                  </g>
-                </g>
-                <g id="rack">
-                  <path d="M-78 93 0 54 78 93 0 132Z" fill="#00ff94" opacity=".13" />
-                  <use href="#unit" y="62" />
-                  <use href="#unit" y="31" />
-                  <use href="#unit" />
-                  <path
-                    transform="matrix(1 .5 -1 .5 0 0)"
-                    fill="currentColor"
-                    d="M-12-12H12V12H-12Z M-6-6V6H6V-6Z"
-                    fill-rule="evenodd"
-                  />
-                </g>
-              </defs>
-              <g id="route-1" class="route" fill="none">
-                <path id="line-1" d="M270 153V283" stroke="#00ff94" stroke-width="4" />
-                <use href="#line-1" stroke="white" stroke-width="2" stroke-dasharray="7 40" class="traffic" />
-              </g>
-              <g id="route-2" class="route" fill="none">
-                <path id="line-2" d="M98 212v18l140 70" stroke="#00ff94" stroke-width="4" />
-                <use href="#line-2" stroke="white" stroke-width="2" stroke-dasharray="7 40" class="traffic" />
-              </g>
-              <g id="route-3" class="route" fill="none">
-                <path id="line-3" d="M442 212v18l-140 70" stroke="#00ff94" stroke-width="4" />
-                <use href="#line-3" stroke="white" stroke-width="2" stroke-dasharray="7 40" class="traffic" />
-              </g>
-              <use id="rack-1" href="#rack" x="270" y="43" />
-              <use id="rack-2" href="#rack" x="98" y="115" />
-              <use id="rack-3" href="#rack" x="442" y="115" />
-              <g transform="translate(270 279)" stroke-linejoin="round">
-                <path fill="#007458" d="M-65 0 0 32 65 0V20L0 52-65 20Z" />
-                <path fill="#00ba79" d="M-65 0 0 32V52L-65 20Z" />
-                <path fill="#00ff94" stroke="#9dffcf" d="M-65 0 0-32 65 0 0 32Z" />
-                <path stroke="#032821" stroke-width="4" fill="none" d="M-26-2-2-14l-2 8M26 2 2 14l2-8" />
-                <path stroke="#002c26" stroke-width="7" stroke-dasharray="6 3" d="M-57 14-8 39M8 39 57 14" />
-              </g>
-            </svg>
-            <button data-pod="1" aria-describedby="demo-event">nginx-1 <span>Ready</span></button>
-            <button data-pod="2" aria-describedby="demo-event">nginx-2 <span>Ready</span></button>
-            <button data-pod="3" aria-describedby="demo-event">nginx-3 <span>Ready</span></button>
-            <p id="demo-event" role="status">Select a server to simulate pod recovery</p>
-          </aside>
+            <div class="fo-stats" aria-label="Measured in this simulation">
+              <div><small>REQUEST SUCCESS</small><strong id="fo-availability">No samples</strong></div><div><small>SUCCESS / TOTAL</small><strong id="fo-count">0 / 0</strong></div><div><small>LAST REQUEST</small><strong id="fo-last">Not sent</strong></div>
+            </div>
+            <div class="fo-controls">
+              <button type="button" class="fo-primary" data-step="1">Advance 1 s</button><button type="button" data-step="5">Advance 5 s</button>
+              <button type="button" id="fo-example" title="Start a fresh eight-second example with a failure in AZ-A">Load example</button><button type="button" id="fo-reset">Reset</button>
+            </div>
+            <div class="fo-history"><h3>Event log</h3><span>Newest first · last 12 events</span><ol id="fo-events"></ol></div>
+            <span class="fo-sr" id="fo-announcement" role="status" aria-atomic="true"></span>
+          </div>
         </section>
       </div>
     </main>
