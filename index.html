@@ -3,16 +3,20 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <meta name="theme-color" content="#0B0E14" />
+    <meta name="theme-color" content="#111a24" />
     <meta
       name="description"
       content="Kristian Kogotkov — cloud operations engineer at T1 Cloud. OpenStack, Ceph, Linux, incident response and infrastructure automation. SRE and DevOps portfolio."
     />
     <title>Kristian Kogotkov | Cloud Operations &amp; SRE</title>
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content="Kristian Kogotkov | Cloud Operations &amp; SRE" />
+    <meta property="og:description" content="Cloud operations, incident response, infrastructure automation and hands-on Linux, Ceph and Kubernetes projects." />
+    <meta property="og:url" content="https://kizuhara.dev/" />
     <link rel="icon" href="icon.png" />
     <link rel="preload" href="fonts/jetbrains-mono.woff2" as="font" type="font/woff2" crossorigin />
-    <link rel="stylesheet" href="style.css?v=4" />
-    <script defer src="app.js?v=4"></script>
+    <link rel="stylesheet" href="style.css?v=5" />
+    <script defer src="app.js?v=5"></script>
   </head>
   <body>
     <a class="skip" href="#main">Skip to content</a>
@@ -25,8 +29,8 @@
         >
         <button id="menu" aria-expanded="false" aria-controls="nav" aria-label="Toggle navigation">☰</button>
         <nav id="nav" aria-label="Sections">
-          <a href="#work">Experience</a><a href="#incidents">Cases</a><a href="#lab">Labs</a>
-          <a href="#metrics">Sandbox</a><a href="#blog">Notes</a><a href="#contact">Contact</a>
+          <a href="#incidents">Work</a><a href="#lab">Labs</a><a href="#work">Experience</a>
+          <a href="#blog">Notes</a><a href="#metrics">Sandbox</a><a href="#contact">Contact</a>
         </nav>
         <div class="modes" role="group" aria-label="View mode">
           <button id="hr" aria-pressed="true" title="Recruiter overview">HR</button>
@@ -44,100 +48,44 @@
       <div class="hero-bg">
         <div class="wrap hero">
           <div>
-            <div class="health">
-              <i></i><span id="health">DEMO CLUSTER HEALTHY</span><span id="uptime">3/3 READY</span
-              ><small>SIMULATION</small>
-            </div>
-            <h1>Kristian<br />Kogotkov<span>.</span></h1>
+            <p class="eyebrow"><span class="dot"></span> CLOUD OPERATIONS · T1 CLOUD</p>
+            <h1>Kristian<br class="name-break" /> Kogotkov<span>.</span></h1>
             <p class="role">Cloud Operations Engineer</p>
             <p class="lead">
-              I troubleshoot OpenStack and Ceph incidents and write Bash and Python tools for engineers on shift at
-              <strong>T1 Cloud</strong>. Building toward SRE and DevOps through Kubernetes and infrastructure automation.
+              I investigate compute, network and storage incidents in 24/7 cloud operations, and automate routine checks with Bash and Python. Building toward <strong>SRE and DevOps</strong> through Linux, Kubernetes and infrastructure automation.
             </p>
             <div class="actions">
               <a class="btn primary" href="Kristian-Kogotkov.pdf" download
                 ><svg viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 15v5h16v-5" /></svg>Download CV</a
               >
-              <a class="btn" href="#incidents">Engineering cases ↗</a>
-              <a class="btn" href="#contact"
-                ><svg viewBox="0 0 24 24"><path d="M2 5h20v14H2zM2 5l10 8L22 5" /></svg>Contact me</a
-              >
+              <a class="btn" href="resume.html">View résumé</a>
+              <a class="btn" href="#incidents">Explore my work ↗</a>
+
             </div>
           </div>
-          <section class="console" id="terminal" aria-label="Interactive terminal simulation, no real shell">
-            <div class="titlebar">
-              <span class="lights"></span>kizu@portfolio: ~ [SIM]<button
-                id="expand"
-                aria-label="Expand terminal"
-                aria-pressed="false"
-              >
-                <svg viewBox="0 0 24 24"><path d="M4 10V4h6m4 0h6v6M4 14v6h6m4 0h6v-6" /></svg>
-              </button>
+          <aside class="hero-case" aria-labelledby="featured-case-title">
+            <div class="case-top"><span class="eyebrow">01 / ENGINEERING CASE</span><span class="badge">Production experience</span></div>
+            <h2 id="featured-case-title">One resource ID. Less guesswork.</h2>
+            <p>Built an OpenStack VM lookup tool that shift engineers used daily. It made repetitive resource checks a repeatable workflow.</p>
+            <div class="flow" aria-label="Conceptual resource lookup workflow, not a live system">
+              <div class="flow-node"><span class="flow-n">01</span><div><b>Resource identifier</b><small>Input from the shift engineer</small></div><code>id</code></div>
+              <span class="flow-line" aria-hidden="true"></span>
+              <div class="flow-node"><span class="flow-n">02</span><div><b>OpenStack query</b><small>Resource state &amp; relationships</small></div><code>GET</code></div>
+              <span class="flow-line" aria-hidden="true"></span>
+              <div class="flow-node"><span class="flow-n">03</span><div><b>Diagnostic context</b><small>Evidence for the next operational step</small></div><code>check</code></div>
             </div>
-            <div id="screen" tabindex="0">
-              <div id="log" role="log"></div>
-              <form id="shell">
-                <label for="cmd">❯</label
-                ><input
-                  id="cmd"
-                  maxlength="120"
-                  autocomplete="off"
-                  autocapitalize="off"
-                  spellcheck="false"
-                  aria-label="Enter terminal command"
-                  placeholder="Type a command…"
-                />
-              </form>
-            </div>
-            <div class="shortcuts">
-              <button data-cmd="help">help</button><button data-cmd="skills">skills</button
-              ><button data-cmd="incidents">incidents</button
-              ><button data-cmd="sudo hire-me">sudo hire-me</button>
-            </div>
-          </section>
+            <div class="case-foot"><a href="#automation">More about the work <span aria-hidden="true">↗</span></a><span>Conceptual diagram</span></div>
+          </aside>
         </div>
       </div>
       <div class="wrap">
         <nav class="proof-strip" aria-label="Portfolio highlights">
           <a href="#incidents"><small>PRODUCTION</small><strong>OpenStack · Ceph</strong><span>Incident response, networking, shift automation</span></a>
           <a href="#lab"><small>HANDS-ON</small><strong>Linux · K3s</strong><span>Kernel tracing, service networking, storage</span></a>
-          <a href="#metrics"><small>INTERACTIVE</small><strong>Reliability sandbox</strong><span>Explore synthetic telemetry and replica recovery</span></a>
+          <a href="#blog"><small>ENGINEERING NOTES</small><strong>Diagnostics &amp; runbooks</strong><span>How I reason about reliability and failures</span></a>
         </nav>
-        <section class="section" id="work">
-          <div class="heading">
-            <h2>Experience</h2>
-            <span class="note">T1 Cloud</span>
-          </div>
-          <dl class="timeline">
-            <div>
-              <dt>Cloud Operations Engineer <em>Current</em><small>Dec 2026 – Present</small></dt>
-              <dd>Returned to T1 Cloud as an Engineer, Category II, supporting 24/7 cloud operations. Focus: incident triage, resource diagnostics and automation.</dd>
-            </div>
-            <div>
-              <dt>Senior Shift Engineer<small class="mono">Apr–Oct 2025</small></dt>
-              <dd>
-                Investigated compute, storage and network incidents. Built Bash and Python tooling, configured
-                VPNs and NAT, and mentored L1 engineers.
-              </dd>
-            </div>
-            <div>
-              <dt>Technical Support Engineer<small class="mono">Sep 2024 – Apr 2025</small></dt>
-              <dd>
-                Monitored OpenStack, Ceph, VMware and cloud portal services with Zabbix and Grafana. Triaged
-                customer reports and alerts, reviewed logs and escalated incidents.
-              </dd>
-            </div>
-            <div>
-              <dt>Junior Technical Support Engineer<small class="mono">Mar–Aug 2024</small></dt>
-              <dd>
-                Checked VM, volume and network health, handled routine OpenStack and Ceph operations, and
-                automated standard checks with Bash.
-              </dd>
-            </div>
-          </dl>
-        </section>
         <section class="section" id="incidents">
-          <h2>Selected production cases</h2>
+          <div class="section-kicker">01 / WORK</div><h2>Selected production cases</h2>
           <p>Real operational work at T1 Cloud, summarized without customer identifiers or internal data. No estimated savings or recovery times are presented as measured results.</p>
           <div class="grid cases">
             <article id="incident">
@@ -178,53 +126,42 @@
             </article>
           </div>
         </section>
-        <section class="section" id="stack">
-          <h2>Infrastructure Matrix</h2>
-          <p>Tools are grouped by area. Labels distinguish production, hands-on lab work and learning; dashed tags are study areas.</p>
-          <div class="matrix grid">
-            <article>
-              <p class="tier">LAB</p><h3>Orchestration</h3>
-              <div class="tags"><span>Kubernetes / K3s</span><span>Docker Compose</span></div>
-            </article>
-            <article>
-              <p class="tier">LAB / LEARNING</p><h3>Infrastructure as Code</h3>
-              <div class="tags">
-                <span>Ansible</span><span>OpenTofu</span><span>Vagrant</span
-                ><span class="study">Terraform</span>
-              </div>
-            </article>
-            <article>
-              <p class="tier">PRODUCTION / LAB / LEARNING</p><h3>Observability</h3>
-              <div class="tags">
-                <span>Grafana</span><span>Zabbix</span><span>bpftrace</span
-                ><span class="study">Prometheus</span><span class="study">OpenTelemetry</span
-                ><span class="study">ELK</span>
-              </div>
-            </article>
-            <article>
-              <p class="tier">PRODUCTION / LEARNING</p><h3>Cloud &amp; CI/CD</h3>
-              <div class="tags">
-                <span>OpenStack</span><span class="study">GitLab CI</span><span class="study">AWS</span
-                ><span class="study">GCP</span><span class="study">Argo CD</span>
-              </div>
-            </article>
-            <article>
-              <p class="tier">PRODUCTION</p><h3>Systems &amp; Storage</h3>
-              <div class="tags">
-                <span>Linux</span><span>VMware</span><span>Ceph</span><span>S3</span><span>RBD</span>
-              </div>
-            </article>
-            <article>
-              <p class="tier">PRODUCTION / LAB / LEARNING</p><h3>Languages</h3>
-              <div class="tags">
-                <span>Python</span><span>Bash</span><span>SQL</span><span class="study">Go</span>
-              </div>
-            </article>
+        <section class="section" id="work">
+          <div class="section-kicker">02 / CAREER</div><div class="heading">
+            <h2>Experience</h2>
+            <span class="note">T1 Cloud</span>
           </div>
+          <dl class="timeline">
+            <div>
+              <dt>Cloud Operations Engineer <em>Current</em><small>Dec 2026 – Present</small></dt>
+              <dd>Returned to T1 Cloud as an Engineer, Category II, supporting 24/7 cloud operations. Focus: incident triage, resource diagnostics and automation.</dd>
+            </div>
+            <div>
+              <dt>Senior Shift Engineer<small class="mono">Apr–Oct 2025</small></dt>
+              <dd>
+                Investigated compute, storage and network incidents. Built Bash and Python tooling, configured
+                VPNs and NAT, and mentored L1 engineers.
+              </dd>
+            </div>
+            <div>
+              <dt>Technical Support Engineer<small class="mono">Sep 2024 – Apr 2025</small></dt>
+              <dd>
+                Monitored OpenStack, Ceph, VMware and cloud portal services with Zabbix and Grafana. Triaged
+                customer reports and alerts, reviewed logs and escalated incidents.
+              </dd>
+            </div>
+            <div>
+              <dt>Junior Technical Support Engineer<small class="mono">Mar–Aug 2024</small></dt>
+              <dd>
+                Checked VM, volume and network health, handled routine OpenStack and Ceph operations, and
+                automated standard checks with Bash.
+              </dd>
+            </div>
+          </dl>
         </section>
         <section id="lab" aria-labelledby="lab-title" class="section">
           <div class="section-head">
-            <h2 id="lab-title">Hands-on lab projects</h2>
+            <div class="section-kicker">03 / LABS</div><h2 id="lab-title">Hands-on lab projects</h2>
             <p>Experiments in Linux, networking and high availability</p>
           </div>
           <div class="lab-grid">
@@ -305,7 +242,122 @@ tracepoint:syscalls:sys_enter_openat
             </article>
           </div>
         </section>
+        <section class="section" id="stack">
+          <div class="section-kicker">04 / TOOLING</div><h2>Technical skills</h2>
+          <p>Tools are grouped by area. Labels distinguish production, hands-on lab work and learning; dashed tags are study areas.</p>
+          <div class="matrix grid">
+            <article>
+              <p class="tier">LAB</p><h3>Orchestration</h3>
+              <div class="tags"><span>Kubernetes / K3s</span><span>Docker Compose</span></div>
+            </article>
+            <article>
+              <p class="tier">LAB / LEARNING</p><h3>Infrastructure as Code</h3>
+              <div class="tags">
+                <span>Ansible</span><span>OpenTofu</span><span>Vagrant</span
+                ><span class="study">Terraform</span>
+              </div>
+            </article>
+            <article>
+              <p class="tier">PRODUCTION / LAB / LEARNING</p><h3>Observability</h3>
+              <div class="tags">
+                <span>Grafana</span><span>Zabbix</span><span>bpftrace</span
+                ><span class="study">Prometheus</span><span class="study">OpenTelemetry</span
+                ><span class="study">ELK</span>
+              </div>
+            </article>
+            <article>
+              <p class="tier">PRODUCTION / LEARNING</p><h3>Cloud &amp; CI/CD</h3>
+              <div class="tags">
+                <span>OpenStack</span><span class="study">GitLab CI</span><span class="study">AWS</span
+                ><span class="study">GCP</span><span class="study">Argo CD</span>
+              </div>
+            </article>
+            <article>
+              <p class="tier">PRODUCTION</p><h3>Systems &amp; Storage</h3>
+              <div class="tags">
+                <span>Linux</span><span>VMware</span><span>Ceph</span><span>S3</span><span>RBD</span>
+              </div>
+            </article>
+            <article>
+              <p class="tier">PRODUCTION / LAB / LEARNING</p><h3>Languages</h3>
+              <div class="tags">
+                <span>Python</span><span>Bash</span><span>SQL</span><span class="study">Go</span>
+              </div>
+            </article>
+          </div>
+        </section>
+        <section id="education" aria-labelledby="education-title" class="section">
+          <div class="section-head"><h2 id="education-title">Education</h2></div>
+          <dl class="stack">
+            <div>
+              <dt>MTUCI</dt>
+              <dd>
+                Bachelor’s program in Information Systems and Technologies, DevSecOps Engineering track ·
+                Expected 2030
+              </dd>
+            </div>
+            <div>
+              <dt>College of Communications No. 54</dt>
+              <dd>Vocational diploma in Information Systems and Programming · 2025</dd>
+            </div>
+          </dl>
+        </section>
+        <section class="section" id="blog">
+          <div class="section-kicker">05 / WRITING</div><h2>Engineering notes</h2>
+          <details>
+            <summary><small>PUBLIC NOTE / LINUX</small>Linux triage notebook</summary>
+            <p>Compare host-level I/O with per-process activity, then narrow the journal to the failing service and time window. This is a practical troubleshooting reference, not a measured incident result.</p>
+            <p><a class="try" href="https://github.com/kkizuh/kizu/blob/0bfa56d605cb7d127eef56f75fd22d0e3392ce4c/01-linux/logs-and-diagnosis.md#L187-L215">Read the field notes (RU) ↗</a></p>
+          </details>
+          <details>
+            <summary><small>01 / KUBERNETES</small>Why a Service can resolve and still fail</summary>
+            <p>
+              In my K3s lab, a BusyBox pod could resolve the Nginx Service name. DNS tells me where the
+              Service lives, but it doesn't prove that a backend can accept traffic.
+            </p>
+            <p>
+              My next check is the EndpointSlice for that Service. If it has no ready addresses, I compare the
+              selector to the pod labels and inspect readiness events. If it has addresses, I compare the
+              target port to the listener inside the pod. Only then do I move down to packet routing.
+            </p>
+          </details>
+          <details>
+            <summary><small>02 / STORAGE</small>Ceph quorum is only half the story</summary>
+            <p>
+              A three-monitor deployment can keep quorum with two monitors. That says nothing about whether a
+              particular object has enough available copies to accept writes.
+            </p>
+            <p>
+              When testing a node failure, I check monitor quorum, placement group states and the pool’s
+              minimum replica count separately. I also verify a client read and write. A healthy control plane
+              alone would miss a blocked data path.
+            </p>
+          </details>
+          <details>
+            <summary><small>03 / SIMULATED POSTMORTEM</small>Three healthy pods, one shared failure</summary>
+            <p>
+              In the dashboard scenario all three endpoints disappear together. The request latency chart has a gap because there are no successful samples. Treating missing values as zero would hide the outage.
+            </p>
+            <p>
+              Recovery starts after three seconds. The simulation marks the service healthy once all three
+              endpoints return. In production I would also verify a client request and alert on missing
+              samples alongside error rate.
+            </p>
+          </details>
+        </section>
+        <section class="section site-build" aria-labelledby="build-title">
+          <div>
+            <p class="eyebrow">ABOUT THIS SITE</p>
+            <h2 id="build-title">Small by design.</h2>
+            <p>Static HTML, CSS and JavaScript. GitHub Pages serves the files; browser simulations do not reach production. A GitHub Actions workflow checks links, IDs, JSON and JavaScript syntax.</p>
+          </div>
+          <div class="build-links">
+            <a href="https://github.com/kkizuh/kizu-portfolio">Source repository ↗</a>
+            <a href="https://github.com/kkizuh/kizu-portfolio/actions">Validation runs ↗</a>
+          </div>
+        </section>
         <section id="metrics" class="section">
+          <div class="section-kicker">06 / SANDBOX</div>
           <div class="heading">
             <h2>
               <svg viewBox="0 0 24 24"><path d="M1 12h5l4-9 4 18 4-9h5" /></svg>Reliability sandbox
@@ -315,9 +367,47 @@ tracepoint:syscalls:sys_enter_openat
               <svg viewBox="0 0 24 24"><path d="M13 2 4 14h7l-1 8 10-13h-8z" /></svg>Simulate Outage
             </button>
           </div>
+            <div class="health">
+              <i></i><span id="health">DEMO CLUSTER HEALTHY</span><span id="uptime">3/3 READY</span
+              ><small>SIMULATION</small>
+            </div>
           <p>Experiment with an illustrative service outage. All charts and recovery events are fictional; no T1 Cloud systems or production metrics are connected.</p>
           <p id="report" role="status"></p>
           <div id="graphs" class="grid"></div>
+          <div class="sandbox-terminal">
+            <div><p class="eyebrow">LOCAL SIMULATION</p><h3>Interactive terminal</h3><p>Try a small set of predefined commands. The terminal runs entirely in this page and never accesses a real shell or cloud environment.</p></div>
+          <section class="console" id="terminal" aria-label="Interactive terminal simulation, no real shell">
+            <div class="titlebar">
+              <span class="lights"></span>kizu@portfolio: ~ [SIM]<button
+                id="expand"
+                aria-label="Expand terminal"
+                aria-pressed="false"
+              >
+                <svg viewBox="0 0 24 24"><path d="M4 10V4h6m4 0h6v6M4 14v6h6m4 0h6v-6" /></svg>
+              </button>
+            </div>
+            <div id="screen" tabindex="0">
+              <div id="log" role="log"></div>
+              <form id="shell">
+                <label for="cmd">❯</label
+                ><input
+                  id="cmd"
+                  maxlength="120"
+                  autocomplete="off"
+                  autocapitalize="off"
+                  spellcheck="false"
+                  aria-label="Enter terminal command"
+                  placeholder="Type a command…"
+                />
+              </form>
+            </div>
+            <div class="shortcuts">
+              <button data-cmd="help">help</button><button data-cmd="skills">skills</button
+              ><button data-cmd="incidents">incidents</button
+              ><button data-cmd="sudo hire-me">sudo hire-me</button>
+            </div>
+          </section>
+          </div>
         </section>
         <section class="section lab-demo">
           <div>
@@ -396,76 +486,20 @@ tracepoint:syscalls:sys_enter_openat
             <p id="demo-event" role="status">Select a server to simulate pod recovery</p>
           </aside>
         </section>
-        <section id="education" aria-labelledby="education-title" class="section">
-          <div class="section-head"><h2 id="education-title">Education</h2></div>
-          <dl class="stack">
-            <div>
-              <dt>MTUCI</dt>
-              <dd>
-                Bachelor’s program in Information Systems and Technologies, DevSecOps Engineering track ·
-                Expected 2030
-              </dd>
-            </div>
-            <div>
-              <dt>College of Communications No. 54</dt>
-              <dd>Vocational diploma in Information Systems and Programming · 2025</dd>
-            </div>
-          </dl>
-        </section>
-        <section class="section" id="blog">
-          <h2>Postmortems &amp; Notes</h2>
-          <details>
-            <summary><small>PUBLIC NOTE / LINUX</small>Linux triage notebook</summary>
-            <p>Compare host-level I/O with per-process activity, then narrow the journal to the failing service and time window. This is a practical troubleshooting reference, not a measured incident result.</p>
-            <p><a class="try" href="https://github.com/kkizuh/kizu/blob/0bfa56d605cb7d127eef56f75fd22d0e3392ce4c/01-linux/logs-and-diagnosis.md#L187-L215">Read the field notes (RU) ↗</a></p>
-          </details>
-          <details>
-            <summary><small>01 / KUBERNETES</small>Why a Service can resolve and still fail</summary>
-            <p>
-              In my K3s lab, a BusyBox pod could resolve the Nginx Service name. DNS tells me where the
-              Service lives, but it doesn't prove that a backend can accept traffic.
-            </p>
-            <p>
-              My next check is the EndpointSlice for that Service. If it has no ready addresses, I compare the
-              selector to the pod labels and inspect readiness events. If it has addresses, I compare the
-              target port to the listener inside the pod. Only then do I move down to packet routing.
-            </p>
-          </details>
-          <details>
-            <summary><small>02 / STORAGE</small>Ceph quorum is only half the story</summary>
-            <p>
-              A three-monitor deployment can keep quorum with two monitors. That says nothing about whether a
-              particular object has enough available copies to accept writes.
-            </p>
-            <p>
-              When testing a node failure, I check monitor quorum, placement group states and the pool’s
-              minimum replica count separately. I also verify a client read and write. A healthy control plane
-              alone would miss a blocked data path.
-            </p>
-          </details>
-          <details>
-            <summary><small>03 / SIMULATED POSTMORTEM</small>Three healthy pods, one shared failure</summary>
-            <p>
-              In the dashboard scenario all three endpoints disappear together. The request latency chart has a gap because there are no successful samples. Treating missing values as zero would hide the outage.
-            </p>
-            <p>
-              Recovery starts after three seconds. The simulation marks the service healthy once all three
-              endpoints return. In production I would also verify a client request and alert on missing
-              samples alongside error rate.
-            </p>
-          </details>
-        </section>
       </div>
     </main>
     <footer id="contact">
       <div class="wrap">
         <h2>Get in touch<span>.</span></h2>
+        <p>Interested in infrastructure automation, reliability and platform engineering.</p>
         <div class="actions">
           <a id="email" href="mailto:kizuhara.dev@gmail.com">kizuhara.dev@gmail.com</a>
           <button id="copy" aria-label="Copy email">
             <svg viewBox="0 0 24 24"><path d="M8 8h13v13H8zM15 5V2H2v13h3" /></svg>
           </button>
           <a href="https://github.com/kkizuh">GitHub ↗</a>
+          <a href="https://github.com/kkizuh/kizu-portfolio">Site source ↗</a>
+          <a href="https://github.com/kkizuh/kizu-portfolio/actions">Build checks ↗</a>
           <a href="https://www.linkedin.com/in/kizu">LinkedIn ↗</a>
           <a href="https://t.me/rootkiz">Telegram ↗</a>
           <a href="#main">Back to top ↑</a>

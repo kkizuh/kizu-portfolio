@@ -1047,3 +1047,96 @@ use[href="#rack"]:hover {
 @media (max-width: 920px) {
   #menu { order: 2; }
 }
+
+/* v3: editorial engineering portfolio; mono for evidence, sans for reading. */
+:root {
+  --bg: #101923;
+  --panel: #18232f;
+  --line: #334453;
+  --ink: #edf2f5;
+  --muted: #b6c3ce;
+  --accent: #88d9c1;
+  --amber: #e6bc7e;
+  font: 16px/1.65 Inter, sans-serif;
+}
+header { background: #101923f5; }
+.brand { font-size: 22px; }
+.hero-bg {
+  background: linear-gradient(128deg, #162635 0%, var(--bg) 67%);
+}
+.hero-bg:before { opacity: .35; background-size: 56px 56px; }
+.hero {
+  padding: clamp(56px, 6vw, 100px) 0;
+  grid-template-columns: minmax(0, 1.1fr) minmax(0, .9fr);
+  gap: clamp(30px, 5vw, 72px);
+}
+.eyebrow, .section-kicker {
+  color: var(--accent);
+  font: 600 11px/1.5 var(--mono);
+  letter-spacing: .095em;
+  text-transform: uppercase;
+}
+.eyebrow .dot { display: inline-block; height: 7px; width: 7px; border-radius: 50%; background: var(--accent); margin-right: 7px; }
+h1 {
+  font: 780 clamp(48px, 6.1vw, 82px)/.99 Inter, sans-serif;
+  letter-spacing: -.065em;
+  margin: 20px 0 15px;
+}
+h2, h3, dt {
+  font-family: Inter, sans-serif;
+  letter-spacing: -.025em;
+}
+h2 { font-size: clamp(24px, 3.2vw, 36px); line-height: 1.19; }
+.role { font: 600 clamp(18px, 2.2vw, 23px)/1.4 Inter, sans-serif; letter-spacing: 0; color: var(--accent); }
+.lead { max-width: 58ch; }
+.btn { border-radius: 6px; }
+.hero-case {
+  border: 1px solid var(--line); background: #18232f; border-radius: 12px;
+  padding: clamp(21px, 3.2vw, 38px);
+  box-shadow: 0 18px 65px #080f1850;
+}
+.case-top, .case-foot { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 8px; }
+.badge { color: var(--muted); font: 11px var(--mono); border: 1px solid var(--line); padding: 4px 7px; border-radius: 4px; }
+.hero-case h2 { font-size: clamp(24px, 2.8vw, 34px); margin-top: 21px; max-width: 20ch; }
+.hero-case > p { font-size: 14px; margin-top: 10px; }
+.flow { margin-top: 23px; display: grid; }
+.flow-node { display: flex; gap: 13px; align-items: center; padding: 12px 14px; border: 1px solid var(--line); border-radius: 6px; background: #121d28; min-width: 0; }
+.flow-node div { flex: 1; min-width: 0; }
+.flow-node b { color: var(--ink); font-size: 14px; }
+.flow-node small { display: block; color: var(--muted); font: 11px/1.4 Inter, sans-serif; }
+.flow-node code { color: var(--accent); font-size: 12px; }
+.flow-n { color: var(--accent); font: 11px var(--mono); }
+.flow-line { height: 15px; width: 1px; background: var(--accent); opacity: .65; margin-left: 27px; }
+.case-foot { border-top: 1px solid var(--line); margin-top: 21px; padding-top: 14px; font-size: 12px; }
+.case-foot a { color: var(--accent); font-weight: 600; }
+.case-foot > span { color: var(--muted); }
+.section-kicker { padding-bottom: 10px; }
+.section { padding-block: clamp(42px, 6vw, 76px); }
+.cases article { box-shadow: none; background: transparent; border-radius: 8px; }
+.cases article:hover { background: var(--panel); }
+.proof-strip a { background: transparent; border-radius: 8px; }
+.sandbox-terminal, .site-build { display: grid; grid-template-columns: minmax(0,.65fr) minmax(0,1.35fr); gap: 32px; align-items: center; margin-top: 28px; }
+.sandbox-terminal h3 { margin-top: 10px; font-size: 24px; }
+.sandbox-terminal p:not(.eyebrow) { margin-top: 10px; }
+.sandbox-terminal .console { width: 100%; }
+#metrics .health { margin-top: 17px; }
+.build-links { display: flex; flex-wrap: wrap; gap: 12px; justify-content: flex-end; }
+.build-links a { border-bottom: 1px solid var(--line); color: var(--accent); padding: 8px 0; }
+.site-build h2 { margin-top: 9px; }
+.site-build { margin-top: 0; }
+.site-build p:not(.eyebrow) { margin-top: 13px; }
+@media (max-width: 920px) {
+  .hero, .sandbox-terminal, .site-build { grid-template-columns: minmax(0,1fr); gap: 26px; }
+  .hero-case { max-width: none; }
+  .build-links { justify-content: flex-start; }
+}
+@media (max-width: 650px) {
+  .hero { padding-block: 36px; }
+  h1 { font-size: clamp(42px, 12.7vw, 58px); }
+  .name-break { display: none; }
+  .hero-case { padding: 19px; }
+  .flow-node { padding: 10px; gap: 9px; }
+  .flow-node code { font-size: 10px; }
+  .flow-line { margin-left: 22px; }
+  .section { padding-block: 42px; }
+}
