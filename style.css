@@ -621,6 +621,10 @@ small,
 .featured {
   grid-column: 1/-1;
 }
+.mail-records { display: grid; align-content: center; gap: 8px; }
+.mail-records div { border-left: 2px solid var(--line); padding-left: 12px; }
+.mail-records dt { color: var(--accent); font: 600 12px var(--mono); }
+.mail-records dd { color: var(--muted); font-size: 14px; }
 .status {
   color: var(--amber);
   font-size: 12px;
@@ -1150,3 +1154,10 @@ h2 { font-size: clamp(24px, 3.2vw, 36px); line-height: 1.19; }
 .hero-case .case-top .eyebrow { color: var(--accent); }
 .flow-n { color: var(--accent); }
 .flow-line { background: var(--accent); }
+
+/* Keep contact and navigation usable on small touch screens. */
+#email { overflow-wrap: anywhere; min-width: 0; }
+@media (max-width: 920px) {
+  #menu, .modes button { min-height: 44px; }
+  #nav.open a { display: flex; align-items: center; min-height: 44px; }
+}

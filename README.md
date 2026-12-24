@@ -19,4 +19,4 @@ From the repository root run `python3 -m http.server 8000 --bind 127.0.0.1` and 
 
 Run `python3 scripts/check_site.py` from the repository root (Python 3 and Node.js). It validates static references, IDs, anchors, JSON and JS syntax. It also runs the dependency-free model regression test, separately runnable as `node scripts/test_failover.js`. The read-only GitHub Actions workflow runs the same checks on pushes and pull requests; it does not deploy.
 
-The HTML resume is available at `resume.html`. It uses a single-column, text-focused layout independently of the portfolio theme.
+The single-column résumé is available at `resume.html`; its printable version is `Kristian-Kogotkov.pdf`. The public contact is `kizu@kizuhara.dev` (Cloudflare DNS, mailbox hosted by Polpo Mail). When updating the PDF, bump its download URL on both pages.

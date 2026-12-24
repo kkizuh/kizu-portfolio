@@ -66,6 +66,19 @@ try:
 except (OSError, ValueError) as exc:
     errors.append(f"status.json: {exc}")
 
+# Keep portfolio and résumé contact/download targets synchronized.
+email = "mailto:kizu@kizuhara.dev"
+for name in ("index.html", "resume.html"):
+    refs = [value for _, value in pages[ROOT / name].references]
+    emails = {val for val in refs if val.startswith("mailto:")}
+    pdfs = {val for val in refs if urlsplit(val).path == "Kristian-Kogotkov.pdf"}
+    if emails != {email}:
+        errors.append(f"{name}: missing or inconsistent email link")
+    if len(pdfs) != 1 or not re.fullmatch(r"Kristian-Kogotkov\.pdf\?v=\d+", next(iter(pdfs), "")):
+        errors.append(f"{name}: missing or invalid PDF download link")
+if {v for _, v in pages[ROOT / "index.html"].references if urlsplit(v).path == "Kristian-Kogotkov.pdf"} != {v for _, v in pages[ROOT / "resume.html"].references if urlsplit(v).path == "Kristian-Kogotkov.pdf"}:
+    errors.append("PDF download revisions differ")
+
 if errors:
     raise SystemExit("\n".join(errors))
 for path in ROOT.glob("*.js"):

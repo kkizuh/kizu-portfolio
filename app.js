@@ -63,13 +63,21 @@ const commands = new Map([
     },
   ],
 ]);
+let logUpdateQueued = false;
 function write(text, type = "") {
   const line = document.createElement("div");
   line.className = type;
   line.textContent = text;
   $("log").append(line);
   if ($("log").childElementCount > 80) $("log").firstChild.remove();
-  $("screen").scrollTop = $("screen").scrollHeight;
+  if (!logUpdateQueued) {
+    logUpdateQueued = true;
+    queueMicrotask(() => {
+      const screen = $("screen");
+      screen.scrollTop = screen.scrollHeight;
+      logUpdateQueued = false;
+    });
+  }
 }
 function run(raw) {
   const key = raw.trim().toLowerCase().replace(/\s+/g, " ");
@@ -159,6 +167,7 @@ const metrics = [
     ],
   ],
 ];
+const graphFragment = document.createDocumentFragment();
 const charts = metrics.map(([label, value, unit, delta, color, points], i) => {
   const panel = document.createElement("article");
   panel.style.setProperty("--series", color);
@@ -169,7 +178,7 @@ const charts = metrics.map(([label, value, unit, delta, color, points], i) => {
       </linearGradient></defs>
       <path fill="url(#fill${i})"/><path fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/>
     </svg>`;
-  $("graphs").append(panel);
+  graphFragment.append(panel);
   const [area, line] = panel.querySelectorAll("path");
   // Scrub a simulated 24-hour history using touch, mouse or arrow keys.
   const cursor = document.createElement("input");
@@ -207,6 +216,7 @@ const charts = metrics.map(([label, value, unit, delta, color, points], i) => {
   };
 });
 charts.forEach((draw) => draw(false));
+$("graphs").append(graphFragment);
 
 // One incident at a time, independent of the real page and network.
 function simulate() {

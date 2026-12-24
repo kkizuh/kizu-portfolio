@@ -5,6 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="description" content="Kristian Kogotkov's cloud operations resume: OpenStack, Ceph, Linux, incident response and automation.">
 <title>Kristian Kogotkov | Cloud Operations Resume</title>
+<link rel="canonical" href="https://kizuhara.dev/resume.html">
 <link rel="icon" type="image/png" sizes="180x180" href="icon.png?v=9" />
     <link rel="icon" type="image/svg+xml" href="icon.svg?v=9" />
     <link rel="apple-touch-icon" sizes="180x180" href="icon.png?v=9" />
@@ -29,23 +30,23 @@ ul{padding-left:1.22em} li{padding-left:.06em;margin-top:.15em}
 .skill-line+.skill-line,.edu+.edu{margin-top:.28em}
 @media(max-width:640px){body{background:#fff}main{margin:0;padding:1.2rem}h1{font-size:1.85em}.dates{display:block}.contact{row-gap:.3em}}
 @page{size:A4;margin:13mm 15mm}
-@media print{body{font-size:10.45pt;line-height:1.32;background:#fff}main{margin:0;width:100%;padding:0}nav{display:none}.dates{display:inline}a{text-decoration:none}h1{font-size:25pt}.role{font-size:13.9pt}
+@media print{body{font-size:10pt;line-height:1.24;background:#fff}header{margin-bottom:.55em}section+section{margin-top:.65em}h2{margin-bottom:.29em}.job+.job{margin-top:.35em}.contact{display:block}.contact>*+*{margin-left:1em}ul li{margin-top:.10em}main{margin:0;width:100%;padding:0}nav{display:none}.dates{display:inline}a{text-decoration:none}h1{font-size:25pt}.role{font-size:13.9pt}
   h2{break-after:avoid}.job,li,.edu{break-inside:avoid}
 }
 </style>
 </head>
 <body><main>
-<nav aria-label="Resume actions"><a href="./">Back to portfolio</a><a href="Kristian-Kogotkov.pdf?v=8" download>Download resume (PDF)</a></nav>
+<nav aria-label="Resume actions"><a href="./">Back to portfolio</a><a href="Kristian-Kogotkov.pdf?v=9" download>Download resume (PDF)</a></nav>
 <header>
 <h1>Kristian Kogotkov</h1>
 <p class="role">Cloud Operations Engineer</p>
-<p class="contact"><span>Moscow</span><a href="mailto:kizuhara.dev@gmail.com">kizuhara.dev@gmail.com</a><a href="https://kizuhara.dev/">kizuhara.dev</a><a href="https://github.com/kkizuh">github.com/kkizuh</a><a href="https://www.linkedin.com/in/kizu">LinkedIn</a><a href="https://t.me/rootkiz">Telegram</a></p>
-<p>Cloud operations engineer at T1 Cloud supporting OpenStack, Ceph and Linux. Built Bash and Python tools used by shift engineers. Targeting SRE and DevOps roles, with hands-on Kubernetes labs and working knowledge of GitLab CI/CD pipelines.</p>
+<p class="contact"><span>Moscow</span><a href="mailto:kizu@kizuhara.dev">kizu@kizuhara.dev</a><a href="https://kizuhara.dev/">kizuhara.dev</a><a href="https://github.com/kkizuh">github.com/kkizuh</a><a href="https://www.linkedin.com/in/kizu">LinkedIn</a><a href="https://t.me/rootkiz">Telegram</a></p>
+<p>Cloud operations engineer at T1 Cloud supporting OpenStack, Ceph and Linux. Built Bash and Python tools for cloud operations. Targeting SRE and DevOps roles, with hands-on Kubernetes labs and working knowledge of GitLab CI/CD pipelines.</p>
 </header>
 <section aria-labelledby="experience"><h2 id="experience">Experience</h2>
 <div class="job"><h3>Cloud Operations Engineer (Engineer, Category II) | T1 Cloud <span class="dates">· Dec 2026 – present</span></h3>
-<ul><li>Triage alerts and customer reports in 24/7 cloud operations. Check OpenStack instance events, volume state and network ports to narrow down the source of a VM outage.</li>
-<li>Hand off incidents with the affected resources, relevant log entries and checks already completed.</li></ul></div>
+<ul><li>Investigate infrastructure alerts and customer-reported issues. Check OpenStack instance events, volume state and network ports to narrow down the source of a VM outage.</li>
+<li>Document affected resources, relevant logs and completed checks for incident escalation.</li></ul></div>
 <div class="job"><h3>Senior Shift Engineer | T1 Cloud <span class="dates">· Apr 2025 – Oct 2025</span></h3>
 <ul><li>Built a VM lookup utility and scripted resource checks using Bash, Python and OpenStack tooling. The shift team used both workflows daily.</li>
 <li>Managed S3 buckets and users in Ceph. Troubleshot connectivity across VPN routes and NAT rules; mentored first-line engineers during incident triage.</li></ul></div>
@@ -56,13 +57,14 @@ ul{padding-left:1.22em} li{padding-left:.06em;margin-top:.15em}
 </section>
 <section aria-labelledby="skills"><h2 id="skills">Technical skills</h2>
 <p class="skill-line"><strong>Cloud and systems:</strong> Linux, OpenStack CLI and API, VMware, Ceph object storage (S3).</p>
-<p class="skill-line"><strong>Automation and CI/CD:</strong> Python, Bash, Git. GitLab CI/CD fundamentals: stages, jobs and how a pipeline runs. Hands-on experience triggering a pipeline.</p>
+<p class="skill-line"><strong>Automation and CI/CD:</strong> Python, Bash, Git. GitLab CI/CD fundamentals: pipeline stages and jobs; ran an existing pipeline.</p>
 <p class="skill-line"><strong>Reliability:</strong> Incident triage, Zabbix alerts, Grafana dashboards, log analysis, VPN routing and NAT.</p>
 <p class="skill-line"><strong>Hands-on labs:</strong> Kubernetes (K3s, kubectl, Deployments, Services and DNS), Ceph RBD, Docker Compose, perf and bpftrace.</p>
 <p class="skill-line"><strong>In progress:</strong> PostgreSQL HA with Patroni, Ansible and Vagrant.</p>
 </section>
-<section aria-labelledby="labs"><h2 id="labs">Selected labs</h2>
-<ul><li><strong>Linux observability:</strong> Built and booted a WSL2 kernel with BPF and BTF support. Profiled CPU activity with perf and traced openat calls with bpftrace. <a href="https://github.com/kkizuh/kizu/blob/0bfa56d605cb7d127eef56f75fd22d0e3392ce4c/01-linux/logs-and-diagnosis.md#L187-L215">Related: Linux triage notes (RU)</a>.</li>
+<section aria-labelledby="labs"><h2 id="labs">Personal projects and labs</h2>
+<ul><li><strong>Domain email:</strong> Connected kizuhara.dev to Polpo Mail via Cloudflare DNS; configured MX, SPF, DKIM and DMARC and verified authentication on a delivered message.</li>
+<li><strong>Linux observability:</strong> Built and booted a WSL2 kernel with BPF and BTF support. Profiled CPU activity with perf and traced openat calls with bpftrace. <a href="https://github.com/kkizuh/kizu/blob/0bfa56d605cb7d127eef56f75fd22d0e3392ce4c/01-linux/logs-and-diagnosis.md#L187-L215">Related: Linux triage notes (RU)</a>.</li>
 <li><strong>Ceph storage:</strong> Built a three-node home cluster with separate client and cluster networks to test monitor quorum, node failures, S3 and block storage.</li>
 <li><strong>Kubernetes networking:</strong> Ran three Nginx replicas behind a ClusterIP Service on K3s and verified service-name resolution from a BusyBox pod.</li></ul>
 </section>
