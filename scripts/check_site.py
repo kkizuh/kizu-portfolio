@@ -1,5 +1,6 @@
 """Offline checks for the static portfolio and both resume languages."""
 
+import hashlib
 import json
 import re
 import subprocess
@@ -81,6 +82,11 @@ for lang, home, resume, alternate_home, alternate_resume in (
             errors.append(f"{name}: missing locale page")
             continue
         refs = [value for _, value in page.references]
+        if name == home:
+            for asset in ("styles.css", "app.js"):
+                version = hashlib.sha256((ROOT / asset).read_bytes()).hexdigest()[:12]
+                if f"{asset}?v={version}" not in refs:
+                    errors.append(f"{name}: missing current cache version for {asset}")
         if page.lang != lang:
             errors.append(f"{name}: expected lang={lang}")
         if alternate not in {urlsplit(value).path for value in refs}:
