@@ -26,4 +26,4 @@ Requires Python 3 and Node.js. The read-only GitHub Actions workflow runs the sa
 
 GitHub Pages serves the site at `kizuhara.dev`. Keep `CNAME`, `.nojekyll`, `resume.html` and `Kristian-Kogotkov.pdf` at the repository root. Update the English and Russian pages and each corresponding PDF together. Font licenses are included with the bundled fonts.
 
-The Ceph diagram illustrates a personal lab, not live infrastructure. Older browser diagnostics and simulated monitoring are no longer part of the portfolio.
+The Ceph lab diagram and the interactive data-placement/RGW multisite examples illustrate architecture, not live infrastructure or the exact device inventory. Use Play to view the sequence once, or select steps manually. Reduced-motion mode skips animation. Documentation links identify the technical references. Older browser diagnostics and simulated monitoring are no longer part of the portfolio.
