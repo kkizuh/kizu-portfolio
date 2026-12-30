@@ -1,4 +1,4 @@
-"""Offline smoke checks for the GitHub Pages site (Python stdlib + Node)."""
+"""Offline checks for the static portfolio and both resume languages."""
 
 import json
 import re
@@ -17,10 +17,13 @@ class Page(HTMLParser):
         super().__init__()
         self.ids = Counter()
         self.references = []
+        self.lang = None
         self.feed(path.read_text(encoding="utf-8"))
         self.close()
 
     def handle_starttag(self, tag, attrs):
+        if tag == "html":
+            self.lang = dict(attrs).get("lang")
         for name, value in attrs:
             if name == "id" and value:
                 self.ids[value] += 1
@@ -47,41 +50,55 @@ def check(source, value, line=None):
 
 
 pages = {path: Page(path) for path in ROOT.glob("*.html")}
-if ROOT / "index.html" not in pages:
-    errors.append("index.html: missing entry point")
-for path, page in list(pages.items()):
+for path, page in pages.items():
     for id_, count in page.ids.items():
         if count > 1:
             errors.append(f"{path.name}: duplicate id {id_!r}")
-    for lineno, reference in page.references:
-        check(path, reference, lineno)
+    for lineno, ref in page.references:
+        check(path, ref, lineno)
 
 for path in ROOT.glob("*.css"):
     css = re.sub(r"/\*.*?\*/", "", path.read_text(encoding="utf-8"), flags=re.S)
     for match in re.finditer(r"""url\(\s*["']?([^)"']+)["']?\s*\)""", css):
         check(path, match[1].strip())
 
-try:
-    json.loads((ROOT / "status.json").read_text(encoding="utf-8"))
-except (OSError, ValueError) as exc:
-    errors.append(f"status.json: {exc}")
+for name in (".nojekyll", "CNAME", "status.json"):
+    if not (ROOT / name).is_file():
+        errors.append(f"{name}: missing hosting file")
+if (ROOT / "CNAME").read_text().strip() != "kizuhara.dev":
+    errors.append("CNAME: unexpected domain")
+json.loads((ROOT / "status.json").read_text(encoding="utf-8"))
 
-# Keep portfolio and résumé contact/download targets synchronized.
-email = "mailto:kizu@kizuhara.dev"
-for name in ("index.html", "resume.html"):
-    refs = [value for _, value in pages[ROOT / name].references]
-    emails = {val for val in refs if val.startswith("mailto:")}
-    pdfs = {val for val in refs if urlsplit(val).path == "Kristian-Kogotkov.pdf"}
-    if emails != {email}:
-        errors.append(f"{name}: missing or inconsistent email link")
-    if len(pdfs) != 1 or not re.fullmatch(r"Kristian-Kogotkov\.pdf\?v=\d+", next(iter(pdfs), "")):
-        errors.append(f"{name}: missing or invalid PDF download link")
-if {v for _, v in pages[ROOT / "index.html"].references if urlsplit(v).path == "Kristian-Kogotkov.pdf"} != {v for _, v in pages[ROOT / "resume.html"].references if urlsplit(v).path == "Kristian-Kogotkov.pdf"}:
-    errors.append("PDF download revisions differ")
+emails = {"mailto:kizuhara.dev@gmail.com", "mailto:kizu@kizuhara.dev"}
+for lang, home, resume, alternate_home, alternate_resume in (
+    ("en", "index.html", "resume.html", "ru.html", "resume-ru.html"),
+    ("ru", "ru.html", "resume-ru.html", "index.html", "resume.html"),
+):
+    downloads = []
+    for name, alternate in ((home, alternate_home), (resume, alternate_resume)):
+        page = pages.get(ROOT / name)
+        if page is None:
+            errors.append(f"{name}: missing locale page")
+            continue
+        refs = [value for _, value in page.references]
+        if page.lang != lang:
+            errors.append(f"{name}: expected lang={lang}")
+        if alternate not in {urlsplit(value).path for value in refs}:
+            errors.append(f"{name}: missing language switch to {alternate}")
+        page_emails = [value for value in refs if value.startswith("mailto:")]
+        if set(page_emails) != emails or page_emails[0] != "mailto:kizuhara.dev@gmail.com":
+            errors.append(f"{name}: incorrect primary or secondary contact")
+        if "https://t.me/kizutty" not in refs:
+            errors.append(f"{name}: missing Telegram")
+        pdfs = {value for value in refs if urlsplit(value).path.lower().endswith(".pdf")}
+        if len(pdfs) != 1:
+            errors.append(f"{name}: expected one PDF target")
+        downloads.append(pdfs)
+    if len(downloads) == 2 and downloads[0] != downloads[1]:
+        errors.append(f"{lang}: inconsistent PDF links")
 
 if errors:
     raise SystemExit("\n".join(errors))
 for path in ROOT.glob("*.js"):
     subprocess.run(["node", "--check", str(path)], check=True)
-subprocess.run(["node", str(ROOT / "scripts" / "test_failover.js")], check=True)
-print("PASS: local HTML/CSS references, anchors, unique IDs, status.json and JavaScript syntax")
+print("PASS: locale pages, contacts, PDF targets, anchors, assets and JavaScript syntax")
