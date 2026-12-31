@@ -102,6 +102,19 @@ for lang, home, resume, alternate_home, alternate_resume in (
         downloads.append(pdfs)
     if len(downloads) == 2 and downloads[0] != downloads[1]:
         errors.append(f"{lang}: inconsistent PDF links")
+    preview = "preview.html" if lang == "en" else "preview-ru.html"
+    image = f"assets/resume-{lang}.png"
+    pdf = "Kristian-Kogotkov.pdf" if lang == "en" else "Kristian-Kogotkov-ru.pdf"
+    preview_refs = [value for _, value in pages[ROOT / preview].references]
+    pdf_ref = f"{pdf}?v={hashlib.sha256((ROOT / pdf).read_bytes()).hexdigest()[:12]}"
+    image_ref = f"{image}?v={hashlib.sha256((ROOT / image).read_bytes()).hexdigest()[:12]}"
+    if pdf_ref not in preview_refs or image_ref not in preview_refs or resume not in preview_refs:
+        errors.append(f"{preview}: missing versioned PDF, image or text résumé")
+    for name in (home, resume):
+        if preview not in [value for _, value in pages[ROOT / name].references]:
+            errors.append(f"{name}: missing PDF preview link")
+    if downloads != [{pdf_ref}, {pdf_ref}]:
+        errors.append(f"{lang}: stale PDF cache version")
 
 if errors:
     raise SystemExit("\n".join(errors))

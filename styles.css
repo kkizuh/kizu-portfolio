@@ -117,3 +117,7 @@ button:active,.primary:active,.lang-switch a:active{filter:brightness(.96)}
 
 .demo-static-steps{font-size:13px;color:var(--ink);margin:8px 0;padding-inline-start:24px}.demo-static-steps li{margin:4px 0}
 .step-index{opacity:1;color:#3d5b42}
+
+.career-note{font-size:15px;line-height:1.45;color:var(--muted);padding:12px 0;border-top:1px solid var(--line)}.career .inline+.inline{margin-left:12px}.training-row+.training-row{margin-top:12px;padding-top:12px;border-top:1px solid var(--line)}
+
+.career-note strong{display:block;color:var(--ink);margin-top:12px}.career-note strong:first-child{margin-top:0}.career-note p{margin:4px 0 9px;font-size:14px;line-height:1.5}
