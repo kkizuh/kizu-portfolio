@@ -1,4 +1,5 @@
 'use strict';
+// Project filters and localized result count.
 const ru=document.documentElement.lang==='ru';
 const filterBar=document.querySelector('.filters'),entries=Array.from(document.querySelectorAll('.entry'));
 if (filterBar) {
@@ -12,12 +13,15 @@ if (filterBar) {
   document.querySelector('#results').textContent=ru?'Показано проектов: '+count:count+' '+(count===1?'case':'cases')+' shown.';
  });
 }
+// Retain the anchor when switching language.
 document.querySelectorAll('.lang-switch a:not([aria-current])').forEach(link=>link.addEventListener('click',()=>{if(location.hash)link.hash=location.hash;}));
+// Open the Ceph card from the hero diagram.
 const cephCase=document.querySelector('#ceph'),jump=document.querySelector('[data-ceph-jump]');
 if(jump&&cephCase)jump.addEventListener('click',()=>{
  if(cephCase.hidden)filterBar?.querySelector('[data-filter=all]')?.click();
  cephCase.open=true;
 });
+// Ceph explorer: independent state and timers for each diagram.
 const explorer=document.querySelector('.ceph-explainer');
 if(explorer){
  const reduced=window.matchMedia('(prefers-reduced-motion: reduce)');
@@ -25,6 +29,7 @@ if(explorer){
  const panels=Array.from(explorer.querySelectorAll('[data-demo-panel]'));
  const states=new Map(panels.map(panel=>[panel,{index:0,timer:null}]));
  const stop=panel=>{const state=states.get(panel);clearTimeout(state.timer);state.timer=null;panel.classList.remove('playing');};
+ // Mark the active diagram nodes and update the step caption.
  function setStep(panel,index,animate=false){
   const stepButtons=Array.from(panel.querySelectorAll('[data-demo-step]')),state=states.get(panel);
   const position=Math.max(0,Math.min(index,stepButtons.length-1));state.index=position;
@@ -36,6 +41,7 @@ if(explorer){
   panel.querySelector('[data-step-caption]').textContent=stepButtons[position].dataset.caption;
   if(!animate)panel.classList.remove('playing');
  }
+ // Play once; stop when hidden, closed or reduced motion is requested.
  function play(panel){
   stop(panel);const state=states.get(panel),max=panel.querySelectorAll('[data-demo-step]').length-1;
   if(reduced.matches){setStep(panel,max);return;}
@@ -48,6 +54,7 @@ if(explorer){
   }
   state.timer=setTimeout(next,1120);
  }
+ // Switch between the data-placement and RGW diagrams.
  function selectPanel(key){
   mode.querySelectorAll('[data-demo-mode]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.demoMode===key)));
   panels.forEach(panel=>{stop(panel);panel.hidden=panel.dataset.demoPanel!==key;});
